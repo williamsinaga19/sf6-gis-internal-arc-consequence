@@ -103,7 +103,7 @@ $$
 
 Probabilitas fatalitas gabungan dihitung dengan asumsi independensi efek toksik: $P_{f,\text{total}} = 1 - (1 - P_{f,\text{HF}})(1 - P_{f,\text{SO}_2})$.
 
-Untuk menghindari bias akibat perbedaan referensi toksikologi (termasuk *typo* historis pada konstanta $\text{HF}$ edisi lama CCPS 1989), model menyajikan **3 pembanding *Probit* untuk $\text{HF}$**:
+Untuk menghindari bias akibat perbedaan referensi toksikologi, model menyajikan **3 pembanding *Probit* untuk $\text{HF}$**:
 
 * **Model Utama — TNO Green Book / BEVI (2009):** $A = -8{,}620$, $B = 1{,}000$, $n = 1{,}50$ ($C$ dalam $\text{mg/m}^3$, standar QRA Eropa).
 * **Pembanding 1 — CCPS Terkoreksi (Casal, 2008):** $A = -25{,}870$, $B = 3{,}354$, $n = 1{,}00$ ($C$ dalam $\text{mg/m}^3$).
