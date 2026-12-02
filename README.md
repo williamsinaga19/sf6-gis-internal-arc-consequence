@@ -188,20 +188,7 @@ Untuk transparansi ilmiah, pengguna perlu memperhatikan empat batasan utama dala
 3. **Toksisitas Inhalasi Langsung $\text{SOF}_2$ & Debu $\text{AlF}_3$:** Evaluasi *Probit* difokuskan pada $\text{HF}$ dan $\text{SO}_2$. Efek inhalasi langsung $\text{SOF}_2$ yang terhidrolisis di saluran pernapasan serta debu padat $\text{AlF}_3$ (yang dapat mengadsorpsi gas asam) belum dimasukkan ke dalam fungsi *Probit*.
 4. **Asumsi Konservatif *Wall Loss* ($k_{\text{wall}} = 0$):** Reaksi adsorpsi/korosi $\text{HF}$ pada permukaan logam dan dinding ruangan diabaikan sehingga hasil konsentrasi $\text{HF}$ merepresentasikan batas atas konservatif.
 
-## 6. Struktur Repositori & Cara Menjalankan di Google Colab
-
-```text
-sf6-gis-internal-arc-consequence/
-├── README.md                                       # Dokumentasi model, persamaan, & ringkasan hasil
-└── SF6_GIS_Internal_Arc_Consequence_Model.ipynb    # Notebook Google Colab (output & grafik tersimpan)
-```
-
-1. Klik tombol **Open in Colab** di bagian atas halaman ini (atau buka file `SF6_GIS_Internal_Arc_Consequence_Model.ipynb` di Google Colab).
-2. Klik menu **Runtime** $\rightarrow$ **Restart session and run all**.
-3. Tidak diperlukan instalasi pustaka tambahan (`!pip install`). Seluruh 9 sel (simulasi deterministik 4 skenario + Monte Carlo $N = 1.000$ + 6 panel visualisasi) akan selesai dieksekusi dalam waktu sekitar **20–30 detik**.
-4. Untuk menguji konfigurasi GIS lain, cukup ubah parameter di dalam *dataclass* `GISConfig` pada **Cell 2**.
-
-## 7. Daftar Pustaka
+## 6. Daftar Pustaka
 
 * **CCPS (2000).** *Guidelines for Chemical Process Quantitative Risk Analysis (CPQRA)*, 2nd Edition. Center for Chemical Process Safety, AIChE.
 * **Chu, F. Y. (1986).** $\text{SF}_6$ Decomposition in Gas-Insulated Equipment. *IEEE Transactions on Electrical Insulation*, EI-21(5), 693–725.
