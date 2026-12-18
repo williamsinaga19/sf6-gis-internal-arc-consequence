@@ -1,0 +1,6 @@
+# Dependensi runtime. Versi yang dipakai saat model diuji tercatat di validation/results/run_metadata.json
+# dan di notebooks/01_model_utama.ipynb (sel setup). Versi minimum belum diuji.
+numpy
+scipy
+pandas
+matplotlib

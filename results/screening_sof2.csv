@@ -1,0 +1,5 @@
+Skenario,Peak SOF2 (ppm),Rata-rata 60 mnt (ppm),Peak / 100 ppm,Rata-rata 60 mnt / 100 ppm,Rata-rata 60 mnt / 260 ppm
+S1: Proteksi Normal (50 ms),17.106,3.281,0.171,0.033,0.013
+"S2: Burn-Through (300 ms, k2 fasa gas)",102.637,19.689,1.026,0.197,0.076
+"S3: Burn-Through (300 ms, k2 tinggi*)",59.424,0.942,0.594,0.009,0.004
+"S4: Burn-Through (300 ms, k2 tinggi*, exhaust gagal)",59.635,0.951,0.596,0.01,0.004

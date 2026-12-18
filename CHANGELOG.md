@@ -1,0 +1,95 @@
+# Changelog
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/). Versi diberi tag git (`v3.3.2`), bukan nama berkas.
+
+## [3.3.2] - 2026-12-19
+
+Catatan sumber saja. **Hasil model tidak berubah.**
+
+### Diubah
+- Dullni dkk. ("Feeling the pressure", ABB Review Special Report MV) sekarang dibaca penuh: 300 V (ZX2, udara, fase-ke-tanah) dan 400 V (kontainer 8 m³) dikonfirmasi, dengan catatan penulis bahwa tegangan terukur belum tentu tegangan busur.
+  Ditambahkan di `docs/literatur.md`: kp 0,5 dan 0,75, kp bergantung kerapatan, dan ketelitian ±20 % pada tekanan puncak.
+- Kedua sumber rentang U_arc (250-500 V dan 300-400 V) kini dibaca penuh; keduanya switchgear MV, bukan GIS 150 kV.
+
+## [3.3.1] - 2026-12-19
+
+Catatan sumber saja. **Hasil model tidak berubah.**
+
+### Diubah
+- Bjortuft dkk. (CIRED 2005) sekarang dibaca penuh (bukan ringkasan): rentang 250-500 V dikonfirmasi, tetapi hanya sebagai satu rentang untuk semua bahan dan gas; tidak ada tegangan per bahan.
+  Tambahan di `docs/literatur.md`: faktor C 0,6 (Al) vs 0,3 (Cu/baja) dan busur Al yang padam lalu menyala lagi.
+- Rujukan Dullni (ABB Review 2014, 300 V dan 400 V) masih belum dibaca penuh; makalah Dullni yang diunggah (interrupter vakum, ISDEIV) tidak relevan untuk busur di SF6.
+
+## [3.3.0] - 2026-12-18
+
+Basis literatur untuk masukan tipikal. Masukan simulasi tetap nilai tipikal literatur, bukan data lokasi GIS 150 kV Kota Pekanbaru. **Hasil skenario S1-S4 dan Monte Carlo utama tidak berubah**
+(baseline $U_{arc}$ 500 V dan G 600 nmol/J tetap; hanya komentar sumbernya yang berubah).
+
+### Ditambahkan
+- `validation/cases/literatur.py`: V6 tegangan busur vs rentang literatur MV 250-500 V; V7 yield G vs yield SOF2 yang dilaporkan (90-650 nmol/J) dan cek orde besaran uji Baker; V8 verifikasi numerik
+  model ruangan vs solusi pencampuran sempurna (kesetimbangan massa, peluruhan exp(-ach t)); V9 cek kemasukakalan terhadap Sun dkk. (2024).
+- Data: `validation/data/literatur_yield_sof2.csv`, `sun2024_fig6_baca_kasar.csv` (nilai dibaca kasar dari gambar, tidak didigitalisasi).
+- `validation/criteria.json`: kriteria V6-V9. Kriteria ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. dan rentang yield sudah dibaca sebelumnya (dicatat di `_catatan`).
+- Matriks validasi: empat baris baru. Tetap tidak ada submodel berstatus *TERVALIDASI*; model ruangan hanya *terverifikasi secara numerik* dan *plausibel* terhadap satu uji dengan volume ambigu.
+- 9 tes baru (65 total) di `tests/test_validation_literatur.py`.
+- Notebook 02: bagian 8-11 (V6-V9) dan dua gambar baru (`v7_yield_literatur.png`, `v9_sun2024.png`).
+
+### Diubah
+- Rentang $U_{arc}$ Monte Carlo validasi: (250, 350, 500) V, bersumber dari uji switchgear MV; rentang lama (100, 200, 500) V dipertahankan sebagai pembanding (`u_arc_v_gorenc`).
+- Komentar `config.py`: baseline 500 V = batas atas rentang literatur; G = 600 nmol/J berada di ujung atas rentang yield.
+- Tidak dikerjakan (keputusan penulis): kopling tekanan-pelepasan dan penggunaan data lokasi Pekanbaru.
+
+## [3.2.0] - 2026-12-18
+
+Penambahan data validasi. **Model konsekuensi tidak berubah** (hasil skenario dan Monte Carlo identik dengan 3.1.0).
+
+### Ditambahkan
+- Kurva tekanan P1 terukur dan hitung Fig. 7 a-d (Gorenc dkk., 2018) hasil digitalisasi: `validation/data/gorenc2018_fig7_curves.csv`, `gorenc2018_fig7_calibration.json`,
+  skrip `validation/tools/digitize_fig7.py` (gambar sumber tidak disimpan di repositori) dan gambar pemeriksaan `validation/results/fig7_digitasi_cek.png`.
+- Tekanan awal per uji (`p_initial_test1..4`) di `gorenc2018_setup.csv`.
+- Kasus validasi `case_pressure_curves` (V2b): puncak digitalisasi cocok Tabel IV (maks selisih 0,03 MPa), tekanan terus naik setelah busur padam pada uji dengan *disc* tertutup,
+  dan kp yang dibaca dari jendela tertutup (daya konstan) konsisten antar uji untuk Cu (selisih 23 %) tetapi tidak untuk Al (60 %). Kriteria baru di `criteria.json`
+  (`curve_digitization_peak_tol_mpa`, `curve_kp_spread_max`); status matriks: kalibrasi, bukan validasi gas.
+- Total 56 uji `pytest` (5 baru). Bagian 4b di `notebooks/02_verifikasi_validasi.ipynb`, bagian 3a di `VALIDATION_REPORT.md`, dan `tests/test_digitizer.py` (gambar sintetis dengan jawaban diketahui).
+
+### Dikoreksi (catatan)
+- Pembacaan kp tersirat dari rumus ruang tertutup pada uji 1-2 berselisih 9-13 % dari kp makalah; kurva makalah dengan kp 0,9 pada uji 1 berhenti di sekitar 0,34 MPa, sedangkan rumus sederhana memberi 0,38 MPa.
+  Jadi rumus (κ−1)·kp·E/V hanya aproksimasi model makalah, bukan reproduksinya.
+
+## [3.1.0] - 2026-12-18
+
+Perubahan struktur repositori. **Hasil model utama identik dengan v3.0** (diuji oleh `tests/test_regression_v1.py`).
+
+### Ditambahkan
+- Paket `src/sf6gis/` (config, engine, toxicology, montecarlo, analysis, checks, pressure) menggantikan kode di dalam sel notebook.
+- `tests/`: 51 uji `pytest` (verifikasi numerik, regresi terhadap v1/v3, Monte Carlo, kasus validasi).
+- `validation/`: kasus validasi Gorenc dkk. (2018) dengan data bersumber, kriteria penerimaan, skrip `run_all.py`, dan `VALIDATION_REPORT.md` yang dibuat otomatis.
+- `notebooks/02_verifikasi_validasi.ipynb`.
+- Parameter baru `t_release_delay_s` (jeda pelepasan gas; default 0 = perilaku v3) dan `u_arc_range` pada Monte Carlo (aliran acak terpisah; default tidak dipakai).
+- `docs/literatur.md`, `CITATION.cff`, `.gitignore`, alur kerja GitHub Actions.
+
+### Diubah
+- `notebooks/01_model_utama.ipynb` memakai paket `src/` (sel pertama meng-*clone* repositori bila dijalankan di Colab).
+- Notebook mandiri v3.0 dipindah ke `notebooks/legacy/` dan dibekukan.
+
+### Temuan validasi (lihat `validation/VALIDATION_REPORT.md`)
+- Energi busur model (U = 500 V) 2,5–5,1 kali energi uji Gorenc dkk. pada arus dan durasi sama: status GAGAL (konservatif).
+- Keluaran ruangan hampir tidak sensitif terhadap diameter lubang, Cd, dan jeda disc.
+- Tidak ada submodel yang berstatus TERVALIDASI; konsentrasi gas di ruangan belum punya data pembanding.
+
+## [3.0.0] - 2026-12-04
+
+Notebook mandiri (satu berkas) dengan satu sel `CONFIG`, persamaan, asumsi, batasan, delapan uji verifikasi, uji konsistensi literatur, versi pustaka tercatat,
+*seed* tetap, dan *export* hasil.
+
+### Diperbaiki
+- Pasangan satuan konstanta probit HF: konstanta Bevi `A = −8,62` dan CCPS `A = −25,87` berbasis ppm, tetapi v1 memasangkannya dengan mg/m³.
+  Efek gabungan dengan penggantian probit SO₂ pada fatalitas S4 (30 menit): Bevi 2,28 % → 4,44 %; CCPS 13,73 % → 33,48 %.
+
+### Ditambahkan
+- Probit HF RIVM (2018, *interim*) dan turunan AEGL (n = 2) sebagai pembanding; probit SO₂ Bevi.
+- Screening SOF₂ dan S₂F₁₀, inventori terhadap kriteria IEEE C37.122.3-2024, pemeriksaan asfiksia.
+
+## [1.0.0]
+
+Model awal (notebook tunggal). Fisika (blowdown, hidrolisis, Monte Carlo) tidak berubah sampai v3.

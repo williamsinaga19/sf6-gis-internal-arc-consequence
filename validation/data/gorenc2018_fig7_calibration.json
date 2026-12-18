@@ -1,0 +1,106 @@
+{
+  "note": "Kurva didigitalisasi dari tangkapan gambar Fig. 7 (centroid piksel hijau/biru per kolom). Ketelitian dasar 1 piksel; kurva biru tertutup kurva hijau di sebagian rentang.",
+  "source": "Gorenc et al. 2018 J. Energy 67(3) 14-19",
+  "panels": {
+    "1": {
+      "panel": "a",
+      "box_px": [
+        50,
+        381,
+        25,
+        240
+      ],
+      "x_range_s": [
+        0.0,
+        0.7
+      ],
+      "y_range_pa": [
+        550000.0,
+        950000.0
+      ],
+      "legend_px": [
+        244,
+        70,
+        359,
+        121
+      ],
+      "px_size_t_s": 0.00211,
+      "px_size_p_pa": 1860.5
+    },
+    "2": {
+      "panel": "b",
+      "box_px": [
+        40,
+        385,
+        342,
+        557
+      ],
+      "x_range_s": [
+        0.0,
+        1.2
+      ],
+      "y_range_pa": [
+        0.0,
+        1000000.0
+      ],
+      "legend_px": [
+        264,
+        350,
+        386,
+        412
+      ],
+      "px_size_t_s": 0.00348,
+      "px_size_p_pa": 4651.2
+    },
+    "3": {
+      "panel": "c",
+      "box_px": [
+        68,
+        402,
+        24,
+        249
+      ],
+      "x_range_s": [
+        0.0,
+        1.2
+      ],
+      "y_range_pa": [
+        200000.0,
+        1200000.0
+      ],
+      "legend_px": [
+        253,
+        33,
+        375,
+        90
+      ],
+      "px_size_t_s": 0.00359,
+      "px_size_p_pa": 4444.4
+    },
+    "4": {
+      "panel": "d",
+      "box_px": [
+        62.5,
+        394.5,
+        341.5,
+        572.5
+      ],
+      "x_range_s": [
+        0.0,
+        1.2
+      ],
+      "y_range_pa": [
+        200000.0,
+        1600000.0
+      ],
+      "legend_px": [
+        241,
+        367,
+        366,
+        433
+      ],
+      "px_size_t_s": 0.00361,
+      "px_size_p_pa": 6060.6
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Uji,Status,Rincian
+Blowdown choked = solusi analitik,LULUS,"galat maks 3.2e-07, tau = 16.65 s"
+Tekanan akhir kompartemen = atmosfer,LULUS,101.32 kPa
+Neraca elemen S dan F tertutup,LULUS,
+t_arc = 0 -> produk dekomposisi nol,LULUS,
+Konstanta probit turunan AEGL konsisten,LULUS,
+"Probabilitas dalam [0, 100] %, tidak menurun terhadap waktu; O2 <= ambien",LULUS,
+"Kolom ppmv dan mg/m3 Tabel 15 Bevi ekuivalen (selisih probit < 0,02)",LULUS,
+Monte Carlo reproducible (seed sama -> tabel sama),LULUS,
+"Jeda pelepasan: 0 identik dengan v3, > 0 hanya menggeser waktu",LULUS,50 baris sebelum t = 5 s berada pada keadaan awal

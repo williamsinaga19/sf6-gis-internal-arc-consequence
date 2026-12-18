@@ -1,0 +1,7 @@
+Kejadian,Jumlah,P (%),CI95 bawah (%),CI95 atas (%)
+Peak HF >= IDLH,725,72.5,69.65,75.177
+TWA10 HF >= AEGL-2 10m,107,10.7,8.932,12.768
+Pf evakuasi Bevi >= 1%,2,0.2,0.055,0.726
+Pf evakuasi RIVM 2018 >= 1%,2,0.2,0.055,0.726
+Pf evakuasi CCPS >= 1%,1,0.1,0.018,0.564
+Pf evakuasi AEGL n=2 >= 1%,76,7.6,6.115,9.41

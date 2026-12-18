@@ -1,0 +1,9 @@
+Kejadian,"P, U_arc 500 V (%)","P, U_arc segitiga (100.0, 200.0, 500.0) (%)"
+Peak HF >= IDLH 30 ppm,72.5,37.0
+Peak HF >= AEGL-2 10 mnt 95 ppm,16.2,3.1
+Peak HF >= AEGL-3 10 mnt 170 ppm,2.9000000000000004,0.3
+Pf evakuasi Bevi >= 1 %,0.2,0.0
+Pf evakuasi CCPS >= 1 %,0.1,0.0
+Pf evakuasi AEGL n=2 >= 1 %,7.6,1.0999999999999999
+Peak HF rata-rata (ppm),59.88935300906121,31.5498709231117
+Peak HF P95 (ppm),149.7161792666349,82.19056986355987

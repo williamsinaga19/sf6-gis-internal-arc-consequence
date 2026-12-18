@@ -1,0 +1,5 @@
+test_id,electrode,arc_type,config_figure,i_kA,t_arc_s,e_arc_MJ,dp_test_compartment_MPa,dp_protective_enclosure_MPa,t_disc_open_s,erosion_g,source,table,journal_page,pdf_page,note
+1,Cu,single-phase,3a,40,0.36,1.42,0.35,,0.65,347.5,Gorenc et al. 2018 J. Energy 67(3) 14-19,Table IV,17,4,dp enclosure tidak dilaporkan ("-")
+2,Al,single-phase,3a,40,0.114,0.52,0.32,0.15,0.6,34.5,Gorenc et al. 2018 J. Energy 67(3) 14-19,Table IV,17,4,
+3,Cu,three-phase,3b,40,0.42,2.6,0.4,0.15,0.38,773.5,Gorenc et al. 2018 J. Energy 67(3) 14-19,Table IV,17,4,erosi isolasi tidak terukur akurat (teks hlm. 17); disc terbuka sebelum busur padam
+4,Al,three-phase,3b,40,0.37,2.95,0.85,0.3,0.18,505.5,Gorenc et al. 2018 J. Energy 67(3) 14-19,Table IV,17,4,disc terbuka sebelum busur padam

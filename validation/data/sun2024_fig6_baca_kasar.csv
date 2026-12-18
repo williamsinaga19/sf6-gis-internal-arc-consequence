@@ -1,0 +1,5 @@
+t_menit,c_lantai_ppm,sumber_nilai
+0,8100,"kisaran sensor lantai 7000-9200 ppm pada awal (Fig. 6 Sun dkk. 2024); dipakai nilai tengah"
+30,1500,"dibaca kasar dari gambar (sensor lantai turun ke sekitar 1500 ppm); tidak didigitalisasi"
+40,1000,"teks makalah: sekitar 1000 ppm pada sekitar 40 menit"
+270,0,"teks makalah: sekitar 0 ppm pada sekitar 270 menit"

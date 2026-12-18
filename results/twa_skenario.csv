@@ -1,0 +1,5 @@
+Skenario,Peak HF (ppm),TWA maks 10 mnt (ppm),TWA maks 30 mnt (ppm)
+S1: Proteksi Normal (50 ms),17.1,12.34,6.3
+"S2: Burn-Through (300 ms, k2 fasa gas)",102.63,74.06,37.81
+"S3: Burn-Through (300 ms, k2 tinggi*)",294.32,212.25,109.02
+"S4: Burn-Through (300 ms, k2 tinggi*, exhaust gagal)",308.25,304.77,295.46

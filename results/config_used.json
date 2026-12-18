@@ -1,0 +1,400 @@
+{
+  "CONFIG": {
+    "run": {
+      "seed": 42,
+      "n_mc": 1000,
+      "mc_window_min": 30.0,
+      "seed_bootstrap": 123,
+      "n_bootstrap": 500,
+      "output_dir": "outputs",
+      "zip_name": "hasil_model_sf6"
+    },
+    "constants": {
+      "R_gas": 8.3144626,
+      "N_A": 6.02214076e+23,
+      "P_atm": 101325.0,
+      "M_SF6": 0.14605,
+      "gamma_SF6": 1.09,
+      "Z_SF6": 0.935,
+      "o2_ambient_pct": 20.95
+    },
+    "baseline": {
+      "p1_init_pa": 600000.0,
+      "m_sf6_init_kg": 59.0,
+      "t_gis_k": 303.15,
+      "i_fault_a": 40000.0,
+      "u_arc_v": 500.0,
+      "t_arc_s": 0.3,
+      "d_orifice_m": 0.05,
+      "cd_orifice": 0.61,
+      "g_yield_mol_j": 6e-07,
+      "alpha_sf4": 0.5,
+      "k1_cm3_s": 2e-19,
+      "k2_cm3_s": 1.2e-23,
+      "k_wall_hf_s": 0.0,
+      "v_room_m3": 2860.32,
+      "f_strat": 0.25,
+      "t_room_c": 30.0,
+      "rh_frac": 0.75,
+      "ach_normal": 1.0,
+      "ach_emergency": 6.0,
+      "t_exhaust_on_s": 120.0,
+      "t_sim_max_s": 3600.0,
+      "t_release_delay_s": 0.0
+    },
+    "scenarios": {
+      "S1": {
+        "label": "S1: Proteksi Normal (50 ms)",
+        "overrides": {
+          "t_arc_s": 0.05
+        }
+      },
+      "S2": {
+        "label": "S2: Burn-Through (300 ms, k2 fasa gas)",
+        "overrides": {
+          "t_arc_s": 0.3,
+          "k2_cm3_s": 1.2e-23
+        }
+      },
+      "S3": {
+        "label": "S3: Burn-Through (300 ms, k2 tinggi*)",
+        "overrides": {
+          "t_arc_s": 0.3,
+          "k2_cm3_s": 4e-20
+        }
+      },
+      "S4": {
+        "label": "S4: Burn-Through (300 ms, k2 tinggi*, exhaust gagal)",
+        "overrides": {
+          "t_arc_s": 0.3,
+          "k2_cm3_s": 4e-20,
+          "ach_normal": 0.2,
+          "ach_emergency": 0.2
+        }
+      }
+    },
+    "probit_models": {
+      "HF_BEVI": {
+        "A": -8.62,
+        "B": 1.0,
+        "n": 1.5,
+        "unit": "ppm",
+        "mgm3_per_ppm": null,
+        "ref": "Bevi Reference Manual v3.1 (2009), Tabel 15, kolom ppmv"
+      },
+      "HF_BEVI_MGM3": {
+        "A": -8.4,
+        "B": 1.0,
+        "n": 1.5,
+        "unit": "mg/m3",
+        "mgm3_per_ppm": 0.864,
+        "ref": "Bevi Tabel 15, kolom mg/m3 (faktor 0,864 = konversi tersirat tabel; hanya untuk uji konsistensi)"
+      },
+      "HF_RIVM2018": {
+        "A": -13.2,
+        "B": 1.83,
+        "n": 1.09,
+        "unit": "mg/m3",
+        "mgm3_per_ppm": 0.83,
+        "ref": "RIVM (2018) HF interim probit; 1 ppm = 0,83 mg/m3 (20 C) menurut dokumen tsb"
+      },
+      "HF_CCPS": {
+        "A": -25.87,
+        "B": 3.354,
+        "n": 1.0,
+        "unit": "ppm",
+        "mgm3_per_ppm": null,
+        "ref": "Perry & Articola (1980) via CCPS, A dikoreksi dari -35,87; cocok dengan EPA HF Report to Congress Exh. V-4"
+      },
+      "HF_BEVI_V1": {
+        "A": -8.62,
+        "B": 1.0,
+        "n": 1.5,
+        "unit": "mg/m3",
+        "mgm3_per_ppm": 0.82,
+        "ref": "v1: Bevi ppm-constant dipasangkan dengan mg/m3 (salah)"
+      },
+      "HF_CCPS_V1": {
+        "A": -25.87,
+        "B": 3.354,
+        "n": 1.0,
+        "unit": "mg/m3",
+        "mgm3_per_ppm": 0.82,
+        "ref": "v1: konstanta ppm dipasangkan dengan mg/m3 (salah)"
+      },
+      "SO2_BEVI": {
+        "A": -16.76,
+        "B": 1.0,
+        "n": 2.4,
+        "unit": "ppm",
+        "mgm3_per_ppm": null,
+        "ref": "Bevi v3.1 Tabel 15, kolom ppmv"
+      },
+      "SO2_BEVI_MGM3": {
+        "A": -19.2,
+        "B": 1.0,
+        "n": 2.4,
+        "unit": "mg/m3",
+        "mgm3_per_ppm": 2.765,
+        "ref": "Bevi Tabel 15, kolom mg/m3 (faktor 2,765 = konversi tersirat tabel; uji konsistensi)"
+      },
+      "SO2_CCPS": {
+        "A": -15.67,
+        "B": 2.1,
+        "n": 1.0,
+        "unit": "ppm",
+        "mgm3_per_ppm": null,
+        "ref": "CCPS (1989) dalam James (2014)"
+      }
+    },
+    "aegl_n2_derivation": {
+      "lc50_ppm": 342.0,
+      "t_lc50_min": 60.0,
+      "aegl3_ppm": 44.0,
+      "t_aegl3_min": 60.0,
+      "n": 2.0
+    },
+    "probit_sets": {
+      "BEVI": [
+        "HF_BEVI",
+        "SO2_BEVI"
+      ],
+      "RIVM2018": [
+        "HF_RIVM2018",
+        "SO2_BEVI"
+      ],
+      "CCPS": [
+        "HF_CCPS",
+        "SO2_CCPS"
+      ],
+      "AEGL_n2": [
+        "HF_AEGL_N2",
+        "SO2_CCPS"
+      ]
+    },
+    "probit_sets_compare": {
+      "V1_BEVI": [
+        "HF_BEVI_V1",
+        "SO2_CCPS"
+      ],
+      "V1_CCPS": [
+        "HF_CCPS_V1",
+        "SO2_CCPS"
+      ],
+      "BEVI_SO2CCPS": [
+        "HF_BEVI",
+        "SO2_CCPS"
+      ]
+    },
+    "thresholds": {
+      "AEGL_HF": {
+        "AEGL-1 (10-60 min)": 1.0,
+        "AEGL-2 (10 min)": 95.0,
+        "AEGL-2 (30 min)": 34.0,
+        "AEGL-3 (10 min)": 170.0,
+        "AEGL-3 (30 min)": 62.0,
+        "IDLH (NIOSH)": 30.0
+      },
+      "AEGL_SO2": {
+        "AEGL-1": 0.2,
+        "AEGL-2": 0.75,
+        "AEGL-3": 30.0,
+        "IDLH (NIOSH)": 100.0
+      },
+      "o2_asphyxia_pct": 16.0
+    },
+    "monte_carlo": {
+      "i_fault_a": [
+        15000.0,
+        30000.0,
+        40000.0
+      ],
+      "t_arc_s": [
+        0.05,
+        0.3,
+        0.5
+      ],
+      "g_yield_mol_j": [
+        1e-07,
+        6e-07,
+        6.5e-07
+      ],
+      "alpha_sf4": [
+        0.2,
+        0.8
+      ],
+      "k2_cm3_s": [
+        1.2e-23,
+        4e-20
+      ],
+      "f_strat": [
+        0.2,
+        0.5
+      ],
+      "p_exhaust_fail": 0.15,
+      "ach_fail": 0.2,
+      "ach_emergency": [
+        4.0,
+        8.0
+      ],
+      "ach_normal": 1.0,
+      "t_evac_min": [
+        2.0,
+        10.0,
+        30.0
+      ]
+    },
+    "monte_carlo_validation": {
+      "u_arc_v": [
+        250.0,
+        350.0,
+        500.0
+      ],
+      "u_arc_v_gorenc": [
+        100.0,
+        200.0,
+        500.0
+      ],
+      "u_arc_literatur_v": [
+        250.0,
+        500.0
+      ]
+    },
+    "screening": {
+      "sof2_lethal_ppm_60min": 100.0,
+      "sof2_ldlo_ppm_60min": 260.0,
+      "s2f10_tlv_ppb": 10.0,
+      "s2f10_lc50_ppm_min": 127.0,
+      "s2f10_yield_nmol_j": [
+        0.04,
+        0.37
+      ],
+      "s2f10_survival": [
+        1.0,
+        0.1,
+        0.01
+      ],
+      "s2f10_upper_bound": {
+        "yield_nmol_j": 0.37,
+        "survival": 1.0
+      },
+      "ieee_heavily_arced_frac": 0.01,
+      "ieee_asphyxia_sf6_pct": 19.0,
+      "arc_energy_range_j": [
+        100000.0,
+        10000000.0
+      ]
+    },
+    "v1_reference": {
+      "peak_hf_ppm": {
+        "S1": 17.1,
+        "S2": 102.6,
+        "S3": 294.3,
+        "S4": 308.3
+      },
+      "pf30_bevi_v1": {
+        "S3": 0.05,
+        "S4": 2.28
+      },
+      "pf30_ccps_v1": {
+        "S3": 0.0,
+        "S4": 13.73
+      },
+      "mc": {
+        "peak_hf_mean": 59.889,
+        "peak_hf_p95": 149.716,
+        "p_idlh_pct": 72.5
+      }
+    }
+  },
+  "probit_models_resolved": {
+    "HF_BEVI": {
+      "A": -8.62,
+      "B": 1.0,
+      "n": 1.5,
+      "unit": "ppm",
+      "mgm3_per_ppm": null,
+      "ref": "Bevi Reference Manual v3.1 (2009), Tabel 15, kolom ppmv"
+    },
+    "HF_BEVI_MGM3": {
+      "A": -8.4,
+      "B": 1.0,
+      "n": 1.5,
+      "unit": "mg/m3",
+      "mgm3_per_ppm": 0.864,
+      "ref": "Bevi Tabel 15, kolom mg/m3 (faktor 0,864 = konversi tersirat tabel; hanya untuk uji konsistensi)"
+    },
+    "HF_RIVM2018": {
+      "A": -13.2,
+      "B": 1.83,
+      "n": 1.09,
+      "unit": "mg/m3",
+      "mgm3_per_ppm": 0.83,
+      "ref": "RIVM (2018) HF interim probit; 1 ppm = 0,83 mg/m3 (20 C) menurut dokumen tsb"
+    },
+    "HF_CCPS": {
+      "A": -25.87,
+      "B": 3.354,
+      "n": 1.0,
+      "unit": "ppm",
+      "mgm3_per_ppm": null,
+      "ref": "Perry & Articola (1980) via CCPS, A dikoreksi dari -35,87; cocok dengan EPA HF Report to Congress Exh. V-4"
+    },
+    "HF_BEVI_V1": {
+      "A": -8.62,
+      "B": 1.0,
+      "n": 1.5,
+      "unit": "mg/m3",
+      "mgm3_per_ppm": 0.82,
+      "ref": "v1: Bevi ppm-constant dipasangkan dengan mg/m3 (salah)"
+    },
+    "HF_CCPS_V1": {
+      "A": -25.87,
+      "B": 3.354,
+      "n": 1.0,
+      "unit": "mg/m3",
+      "mgm3_per_ppm": 0.82,
+      "ref": "v1: konstanta ppm dipasangkan dengan mg/m3 (salah)"
+    },
+    "SO2_BEVI": {
+      "A": -16.76,
+      "B": 1.0,
+      "n": 2.4,
+      "unit": "ppm",
+      "mgm3_per_ppm": null,
+      "ref": "Bevi v3.1 Tabel 15, kolom ppmv"
+    },
+    "SO2_BEVI_MGM3": {
+      "A": -19.2,
+      "B": 1.0,
+      "n": 2.4,
+      "unit": "mg/m3",
+      "mgm3_per_ppm": 2.765,
+      "ref": "Bevi Tabel 15, kolom mg/m3 (faktor 2,765 = konversi tersirat tabel; uji konsistensi)"
+    },
+    "SO2_CCPS": {
+      "A": -15.67,
+      "B": 2.1,
+      "n": 1.0,
+      "unit": "ppm",
+      "mgm3_per_ppm": null,
+      "ref": "CCPS (1989) dalam James (2014)"
+    },
+    "HF_AEGL_N2": {
+      "A": -3.941795444042885,
+      "B": 0.5672300627535988,
+      "n": 2.0,
+      "unit": "ppm",
+      "mgm3_per_ppm": null,
+      "ref": "Turunan NRC AEGL (2004) dengan metode James (2014)"
+    }
+  },
+  "versions": {
+    "sf6gis": "3.3.2",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.2"
+  }
+}

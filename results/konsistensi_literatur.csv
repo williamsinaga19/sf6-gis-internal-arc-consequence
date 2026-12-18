@@ -1,0 +1,8 @@
+Butir,Nilai model,Nilai acuan,Selisih (%),Sumber acuan,Status
+"RIVM 2018 LC0,1 60 mnt (mg/m3)",45.54,46.0,-0.99,"RIVM (2018), tabel LC-values",OK
+RIVM 2018 LC1 60 mnt (mg/m3),66.8,67.0,-0.31,"RIVM (2018), tabel LC-values",OK
+"RIVM 2018 LC0,1 30 mnt (mg/m3)",86.02,86.0,0.02,"RIVM (2018), tabel LC-values",OK
+RIVM 2018 LC1 30 mnt (mg/m3),126.16,126.0,0.13,"RIVM (2018), tabel LC-values",OK
+"Perry & Articola (CCPS) 1 % fatalitas, 30 mnt (ppm)",165.53,165.0,0.32,"EPA HF Report to Congress, Exh. V-4",OK
+Bevi HF LC50 60 mnt: kolom ppmv vs kolom mg/m3 (ppm),572.74,572.4656891576201,0.05,Bevi Tabel 15,OK
+Bevi SO2 LC50 60 mnt: kolom ppmv vs kolom mg/m3 (ppm),1572.92,1572.3330232959727,0.04,Bevi Tabel 15,OK

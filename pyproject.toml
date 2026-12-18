@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sf6gis"
+version = "3.3.2"
+description = "Model konsekuensi internal arc pada GIS SF6: source term, blowdown, hidrolisis, probit, Monte Carlo"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+markers = ["slow: uji Monte Carlo N=1000 (sekitar 1 menit); lewati dengan -m 'not slow'"]

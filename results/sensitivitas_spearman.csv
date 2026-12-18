@@ -1,0 +1,9 @@
+Parameter,rho vs Pf Bevi,CI95 bawah,CI95 atas,rho vs Peak HF
+Laju hidrolisis SOF2 (log k2),0.484,0.438,0.534,0.47
+Durasi busur (t_arc),0.401,0.351,0.453,0.426
+Yield dekomposisi (G),0.331,0.275,0.378,0.35
+Fraksi awal SF4 (alpha),0.291,0.232,0.348,0.319
+Faktor stratifikasi (f_strat),-0.279,-0.338,-0.222,-0.304
+Arus gangguan (I_fault),0.221,0.155,0.28,0.247
+Ventilasi darurat (ACH),-0.205,-0.269,-0.145,-0.131
+Waktu evakuasi (t_evac),0.2,0.146,0.259,-0.047

@@ -1,0 +1,8 @@
+sumber,kondisi,elektroda,produk,yield_min_nmol_j,yield_max_nmol_j,dipakai_rentang,cara_baca
+Boudene dkk. (dikutip Chu 1986 Tabel 3),500 A; 60 V; 40-80 ms,Cu-W,SOF2,90,90,1,sekunder via Chu 1986 (dibaca penuh)
+Chu 1986 (eksperimen sendiri),8-25 kA; GC/MS,Al,SOF2,600,600,1,primer di Chu 1986 (dibaca penuh)
+Hirooka dkk. (dikutip Chu 1986 Tabel 3),30 kA; NMR,Al,SOF2,650,650,1,sekunder via Chu 1986 (dibaca penuh)
+Kulseta (dikutip Chu 1986 Tabel 3),3.7-38 kA,Al/Cu,SOF2,100,500,1,sekunder via Chu 1986; teks Chu: Al 3-5x Cu dan bergantung arus
+Chu 1986 (busur gangguan GIS),busur gangguan,Al/Cu,SOF2,300,450,1,primer di Chu 1986 (dibaca penuh)
+Tominaga dkk. (dikutip Chu 1986 Tabel 3),30 kA,Al,total produk,630,630,0,total semua produk; tidak dipakai untuk rentang SOF2
+Tokuyama dkk. (dikutip Chu 1986 Tabel 3),,Cu-W,total produk,40,130,0,OCR tabel tidak jelas; tidak dipakai

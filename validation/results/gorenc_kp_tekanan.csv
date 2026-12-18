@@ -1,0 +1,5 @@
+Uji,Elektroda,dP uji (MPa),P maks abs (MPa),Disc terbuka setelah busur padam,kp tersirat (rumus tertutup),kp makalah (Fig. 7),Selisih relatif,dP rumus dengan kp makalah (MPa),Dalam toleransi,Catatan
+1,Cu,0.35,0.95,True,0.8215962441314546,0.9,-0.08711528429838378,0.38340000000000035,True,puncak mendekati tekanan pecah disc 0.9 MPa: kemungkinan terpotong disc
+2,Al,0.32,0.9199999999999999,True,2.0512820512820493,2.35,-0.12711402073104283,0.36660000000000037,True,puncak mendekati tekanan pecah disc 0.9 MPa: kemungkinan terpotong disc
+3,Cu,0.4,1.0,False,0.5128205128205123,0.9,-0.43019943019943074,0.7020000000000006,False,batas bawah: disc terbuka sebelum busur padam
+4,Al,0.85,1.45,False,0.9604519774011291,2.3,-0.5824121837386396,2.0355000000000016,False,batas bawah: disc terbuka sebelum busur padam

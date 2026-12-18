@@ -1,0 +1,17 @@
+parameter,value,unit,source,journal_page,note
+v_test_compartment,0.3,m3,Gorenc et al. 2018,17,teks bagian "Test model"
+p_fill_test_compartment,0.6,MPa,Gorenc et al. 2018,17,tekanan awal SF6 dalam kompartemen uji (kurva Fig. 6 menunjukkan ~0.58-0.61 MPa awal)
+v_protective_enclosure,2.4,m3,Gorenc et al. 2018,17,
+p_protective_enclosure,0.1,MPa,Gorenc et al. 2018,17,
+p_burst_disc,0.9,MPa,Gorenc et al. 2018,17,toleransi +/-5 %
+a_burst_disc,0.009,m2,Gorenc et al. 2018,17,luas penampang bursting disc
+discharge_coeff_fitted,0.7,-,Gorenc et al. 2018,18,Fig. 7 b-d (uji 2-4); uji 1 tidak memakai koefisien discharge (Fig. 7a hanya kp)
+kp_fitted_test1,0.9,-,Gorenc et al. 2018,18,Fig. 7a (Cu)
+kp_fitted_test2,2.35,-,Gorenc et al. 2018,18,Fig. 7b (Al)
+kp_fitted_test3,0.9,-,Gorenc et al. 2018,18,Fig. 7c (Cu)
+kp_fitted_test4,2.3,-,Gorenc et al. 2018,18,Fig. 7d (Al)
+voltage_source_limit,600,V,Gorenc et al. 2018,17,sumber tegangan laboratorium uji ~600 V; celah awal elektroda 3-4 mm
+p_initial_test1,0.578,MPa abs,Gorenc et al. 2018 (digitalisasi),18,rata-rata 5 titik pertama kurva terukur Fig. 7a; ketelitian sekitar 0.01 MPa
+p_initial_test2,0.612,MPa abs,Gorenc et al. 2018 (digitalisasi),18,Fig. 7b; ketelitian sekitar 0.01 MPa
+p_initial_test3,0.611,MPa abs,Gorenc et al. 2018 (digitalisasi),18,Fig. 7c; ketelitian sekitar 0.01 MPa
+p_initial_test4,0.612,MPa abs,Gorenc et al. 2018 (digitalisasi),18,Fig. 7d; ketelitian sekitar 0.01 MPa

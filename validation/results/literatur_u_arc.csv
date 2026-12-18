@@ -1,0 +1,4 @@
+Sumber,Kondisi,U min (V),U maks (V),Catatan
+"Bjortuft dkk., CIRED 2005 (dibaca penuh)","switchgear MV berisolasi gas, 16 kA, 1 s, elektroda Cu/Al/Fe",250.0,500.0,satu rentang untuk semua bahan dan gas; tegangan per bahan tidak dirinci (energi disajikan relatif)
+"Dullni dkk., Feeling the pressure, ABB Review Special Report MV (dibaca penuh, hlm. 17-21)","uji MV: ZX2 berisi udara, 39 kA, 1 s (300 V); kontainer 8 m3, 20 kA (400 V)",300.0,400.0,"tegangan fase-ke-tanah dari uji; penulis: belum tentu sama dengan tegangan busur, dan perlu uji pada switchgear serupa"
+"Gorenc dkk. 2018 (U efektif = E/(I t), Tabel IV)","GIS 145 kV, 40 kA, 4 uji",98.61111111111111,199.32432432432432,"tegangan sumber uji ~600 V; U efektif adalah rata-rata, bukan tegangan busur terukur"

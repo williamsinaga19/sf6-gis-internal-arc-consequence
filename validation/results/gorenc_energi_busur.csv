@@ -1,0 +1,5 @@
+Uji,Elektroda,Jenis,E uji (MJ),U efektif uji (V),U_arc model (V),E model (MJ),Rasio E model/uji,Dalam faktor kriteria
+1,Cu,single-phase,1.42,98.61111111111111,500.0,7.2,5.070422535211268,False
+2,Al,single-phase,0.52,114.03508771929825,500.0,2.28,4.384615384615385,False
+3,Cu,three-phase,2.6,154.76190476190476,500.0,8.4,3.230769230769231,False
+4,Al,three-phase,2.95,199.32432432432432,500.0,7.4,2.5084745762711864,False
