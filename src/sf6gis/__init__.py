@@ -1,7 +1,7 @@
 """sf6gis: model konsekuensi internal arc pada GIS SF6 (source term, blowdown, hidrolisis, probit, Monte Carlo)."""
 from __future__ import annotations
 
-__version__ = "3.3.2"
+__version__ = "3.4.0"
 
 from .config import DEFAULT_CONFIG, build_probit_models, get_config  # noqa: F401
 from .engine import GISConfig, run_deterministic_simulation  # noqa: F401

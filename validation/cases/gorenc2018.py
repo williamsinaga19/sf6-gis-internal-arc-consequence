@@ -103,7 +103,7 @@ def case_pressure_kp(criteria: dict | None = None, kappa: float = GAMMA_SF6):
                      else "puncak mendekati tekanan pecah disc 0.9 MPa: kemungkinan terpotong disc"})
     out = pd.DataFrame(rows)
     closed = out[out["Disc terbuka setelah busur padam"]]
-    status = "KALIBRASI SAJA (bukan validasi)" if len(closed) else "TIDAK ADA DATA"
+    status = "Kalibrasi saja, bukan validasi" if len(closed) else "Tidak ada data"
     return out, status
 
 
@@ -160,13 +160,13 @@ def case_pressure_curves(criteria: dict | None = None, kappa: float = GAMMA_SF6)
                      "Selisih relatif antar uji": spread, "Dalam kriteria transfer": bool(spread <= spread_max)})
     mat = pd.DataFrame(mats)
     if not out["Digitalisasi cocok Tabel IV"].all():
-        status = "DIGITALISASI TIDAK COCOK TABEL IV"
+        status = "Digitalisasi tidak cocok dengan Tabel IV"
     elif mat["Dalam kriteria transfer"].all():
-        status = "KP KONSISTEN ANTAR UJI (kalibrasi, bukan validasi gas)"
+        status = "kp konsisten antar uji (kalibrasi, bukan validasi gas)"
     elif mat["Dalam kriteria transfer"].any():
-        status = "KP KONSISTEN UNTUK SEBAGIAN MATERIAL (kalibrasi, bukan validasi gas)"
+        status = "kp konsisten untuk sebagian material (kalibrasi, bukan validasi gas)"
     else:
-        status = "KP TIDAK KONSISTEN ANTAR UJI (kalibrasi, bukan validasi gas)"
+        status = "kp tidak konsisten antar uji (kalibrasi, bukan validasi gas)"
     return out, mat, status
 
 # ------------------------------------------------------------------------------------------------ V3: inventori produk
@@ -196,7 +196,7 @@ def case_inventory(config: dict | None = None, criteria: dict | None = None, al_
             for fr in al_fractions:
                 row[f"SF6 terpakai oleh Al, fraksi {fr:g} (mol)"] = fr * n_al * AL_SF6_PER_AL
         rows.append(row)
-    return pd.DataFrame(rows), "TIDAK ADA DATA PRODUK (hipotesis ilustratif)"
+    return pd.DataFrame(rows), "Belum ada data produk (hanya ilustrasi)"
 
 
 # ------------------------------------------------------------------------------------------------ V4: parameter pelepasan
@@ -247,8 +247,8 @@ def release_sensitivity(config: dict | None = None, criteria: dict | None = None
                          "Pf 30m AEGL-n2 (%)": float(ev["Pf_Total_AEGL_n2_pct"].iloc[i30])})
     out = pd.DataFrame(rows)
     worst = float(out["Perubahan Peak HF (%)"].abs().max())
-    status = ("TIDAK SENSITIF (Peak HF berubah < %.0f %%)" % (tol * 100) if worst < tol * 100
-              else "SENSITIF (Peak HF berubah hingga %.1f %%)" % worst)
+    status = ("Tidak sensitif (Peak HF berubah < %.0f %%)" % (tol * 100) if worst < tol * 100
+              else "Sensitif (Peak HF berubah hingga %.1f %%)" % worst)
     return out, status
 
 
@@ -312,7 +312,7 @@ def validation_matrix(energy_status, kp_status, inv_status, sens_status, energy_
         ("Inventori produk dekomposisi", "tidak ada analisis gas di makalah", "G*E vs kriteria IEEE hanya ilustratif",
          "-", inv_status),
         *(extra_rows or []),
-        ("Konsentrasi HF/SO2/SOF2 di ruangan", "tidak ada data terukur", "-", "FAC2, bias fraksional, NMSE (bila ada data)",
-         "BELUM DIVALIDASI"),
+        ("Konsentrasi HF/SO2/SOF2 di ruangan", "tidak ada data terukur", "-", "r >= 0,9; kemiringan 0,75-1,25; NMSE <= 0,25; |FB| <= 0,25 (ASTM D5157), bila ada data",
+         "Belum divalidasi"),
     ]
     return pd.DataFrame(rows, columns=["Submodel", "Data acuan", "Hasil", "Kriteria", "Status"])

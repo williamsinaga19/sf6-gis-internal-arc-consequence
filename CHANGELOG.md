@@ -1,24 +1,41 @@
 # Changelog
 
-Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/). Versi diberi tag git (`v3.3.2`), bukan nama berkas.
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/). Versi diberi tag git (`v3.4.0`), bukan nama berkas.
+
+## [3.4.0] - 2026-12-19
+
+Validasi diperluas dan seluruh teks ditulis ulang. **Angka model utama (S1-S4 dan Monte Carlo) tidak berubah.**
+
+### Ditambahkan
+- V10: pemeriksaan konstanta hidrolisis. k₁ dan k₂ dasar dibandingkan dengan literatur (Sauers via Chu 1986; Van Brunt dan Sauers 1986, hanya abstrak), dan peluruhan SF₄ di ODE dicek terhadap solusi analitik orde satu.
+  Temuan: dengan k₂ terukur, waktu paruh SOF₂ di fasa gas sekitar satu hari, jadi HF di skenario dasar hampir seluruhnya berasal dari SF₄. k₂ tinggi (S3, S4, batas atas Monte Carlo) tidak punya sumber.
+- `validation/metrics.py`: FB, NMSE, FAC2, korelasi, dan kemiringan dengan kriteria penerimaan bergaya ASTM D5157, siap dipakai bila ada data konsentrasi ruangan. Kriterianya ditulis di `validation/criteria.json` sebelum ada data.
+- V9: FB dan FAC2 terhadap Sun dkk. (2024) sebagai informasi (hanya dua titik per volume, tidak dipakai untuk menilai).
+- Bagian "Tambahan v3.4" di `docs/literatur.md`: hasil pencarian literatur untuk data konsentrasi ruangan (tidak ada yang terukur), plus bukti pendukung tidak langsung (Yang 2021; Arnold 2017; Taylor 2004; Chamway dkk.). Sumber yang hanya abstrak atau ringkasan ditandai.
+- Tes baru untuk V10, metrik, dan label status.
+
+### Diubah
+- Seluruh teks (README, kedua notebook, laporan validasi, komentar `config.py`, `docs/`) ditulis ulang dengan bahasa yang lebih wajar. Istilah teknis yang lazim tetap dalam bahasa Inggris. Label status tidak lagi huruf kapital semua, kecuali GAGAL dan LULUS.
+- Keputusan U_arc: baseline tetap 500 V sebagai skenario konservatif; rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
+- Komentar `k_wall_hf_s` dan rentang k₁ di `config.py` diperbaiki (rentang literatur 1,0-2,6e-19; serapan HF ke permukaan tercatat di uji pemadaman api, tetapi lajunya tidak ada).
 
 ## [3.3.2] - 2026-12-19
 
 Catatan sumber saja. **Hasil model tidak berubah.**
 
 ### Diubah
-- Dullni dkk. ("Feeling the pressure", ABB Review Special Report MV) sekarang dibaca penuh: 300 V (ZX2, udara, fase-ke-tanah) dan 400 V (kontainer 8 m³) dikonfirmasi, dengan catatan penulis bahwa tegangan terukur belum tentu tegangan busur.
+- Dullni dkk. ("Feeling the pressure", ABB Review Special Report MV) sekarang dibaca dari teks lengkapnya: 300 V (ZX2, udara, fase-ke-tanah) dan 400 V (kontainer 8 m³) dikonfirmasi, dengan catatan penulis bahwa tegangan terukur belum tentu tegangan busur.
   Ditambahkan di `docs/literatur.md`: kp 0,5 dan 0,75, kp bergantung kerapatan, dan ketelitian ±20 % pada tekanan puncak.
-- Kedua sumber rentang U_arc (250-500 V dan 300-400 V) kini dibaca penuh; keduanya switchgear MV, bukan GIS 150 kV.
+- Kedua sumber rentang U_arc (250-500 V dan 300-400 V) kini dibaca dari teks lengkapnya; keduanya switchgear MV, bukan GIS 150 kV.
 
 ## [3.3.1] - 2026-12-19
 
 Catatan sumber saja. **Hasil model tidak berubah.**
 
 ### Diubah
-- Bjortuft dkk. (CIRED 2005) sekarang dibaca penuh (bukan ringkasan): rentang 250-500 V dikonfirmasi, tetapi hanya sebagai satu rentang untuk semua bahan dan gas; tidak ada tegangan per bahan.
+- Bjortuft dkk. (CIRED 2005) sekarang dibaca dari teks lengkapnya (bukan hanya ringkasan): rentang 250-500 V dikonfirmasi, tetapi hanya sebagai satu rentang untuk semua bahan dan gas; tidak ada tegangan per bahan.
   Tambahan di `docs/literatur.md`: faktor C 0,6 (Al) vs 0,3 (Cu/baja) dan busur Al yang padam lalu menyala lagi.
-- Rujukan Dullni (ABB Review 2014, 300 V dan 400 V) masih belum dibaca penuh; makalah Dullni yang diunggah (interrupter vakum, ISDEIV) tidak relevan untuk busur di SF6.
+- Rujukan Dullni (ABB Review 2014, 300 V dan 400 V) masih belum dibaca dari teks lengkapnya; makalah Dullni yang diunggah (interrupter vakum, ISDEIV) tidak relevan untuk busur di SF6.
 
 ## [3.3.0] - 2026-12-18
 
@@ -27,10 +44,10 @@ Basis literatur untuk masukan tipikal. Masukan simulasi tetap nilai tipikal lite
 
 ### Ditambahkan
 - `validation/cases/literatur.py`: V6 tegangan busur vs rentang literatur MV 250-500 V; V7 yield G vs yield SOF2 yang dilaporkan (90-650 nmol/J) dan cek orde besaran uji Baker; V8 verifikasi numerik
-  model ruangan vs solusi pencampuran sempurna (kesetimbangan massa, peluruhan exp(-ach t)); V9 cek kemasukakalan terhadap Sun dkk. (2024).
+  model ruangan vs solusi pencampuran sempurna (kesetimbangan massa, peluruhan exp(-ach t)); V9 perbandingan dengan Sun dkk. (2024).
 - Data: `validation/data/literatur_yield_sof2.csv`, `sun2024_fig6_baca_kasar.csv` (nilai dibaca kasar dari gambar, tidak didigitalisasi).
 - `validation/criteria.json`: kriteria V6-V9. Kriteria ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. dan rentang yield sudah dibaca sebelumnya (dicatat di `_catatan`).
-- Matriks validasi: empat baris baru. Tetap tidak ada submodel berstatus *TERVALIDASI*; model ruangan hanya *terverifikasi secara numerik* dan *plausibel* terhadap satu uji dengan volume ambigu.
+- Matriks validasi: empat baris baru. Tetap tidak ada submodel berstatus tervalidasi; model ruangan hanya terverifikasi secara numerik dan masuk akal terhadap satu uji dengan volume ambigu.
 - 9 tes baru (65 total) di `tests/test_validation_literatur.py`.
 - Notebook 02: bagian 8-11 (V6-V9) dan dua gambar baru (`v7_yield_literatur.png`, `v9_sun2024.png`).
 
@@ -75,7 +92,7 @@ Perubahan struktur repositori. **Hasil model utama identik dengan v3.0** (diuji 
 ### Temuan validasi (lihat `validation/VALIDATION_REPORT.md`)
 - Energi busur model (U = 500 V) 2,5–5,1 kali energi uji Gorenc dkk. pada arus dan durasi sama: status GAGAL (konservatif).
 - Keluaran ruangan hampir tidak sensitif terhadap diameter lubang, Cd, dan jeda disc.
-- Tidak ada submodel yang berstatus TERVALIDASI; konsentrasi gas di ruangan belum punya data pembanding.
+- Tidak ada submodel yang berstatus tervalidasi; konsentrasi gas di ruangan belum punya data pembanding.
 
 ## [3.0.0] - 2026-12-04
 

@@ -51,7 +51,7 @@ def test_energy_case_passes_when_model_voltage_matches_tests():
 
 def test_kp_case_values_and_honest_status():
     tab, status = g.case_pressure_kp()
-    assert status.startswith("KALIBRASI")
+    assert status.startswith("Kalibrasi")
     assert list(tab["Disc terbuka setelah busur padam"]) == [True, True, False, False]
     assert tab.loc[0, "kp tersirat (rumus tertutup)"] == pytest.approx(0.82, abs=0.01)
     assert tab.loc[1, "kp tersirat (rumus tertutup)"] == pytest.approx(2.05, abs=0.01)
@@ -62,7 +62,7 @@ def test_kp_case_values_and_honest_status():
 
 def test_inventory_case_numbers():
     tab, status = g.case_inventory()
-    assert "TIDAK ADA DATA" in status
+    assert "Belum ada data" in status
     assert tab["N SF6 kompartemen (mol)"].iloc[0] == pytest.approx(76.4, abs=0.1)
     assert list(tab["G*E (mol)"].round(2)) == [0.85, 0.31, 1.56, 1.77]
     assert tab.loc[3, "Al tererosi (mol)"] == pytest.approx(18.73, abs=0.02)
@@ -73,7 +73,7 @@ def test_inventory_case_numbers():
 
 def test_release_sensitivity_status_and_rows():
     tab, status = g.release_sensitivity()
-    assert status.startswith("TIDAK SENSITIF")
+    assert status.startswith("Tidak sensitif")
     assert len(tab) == 14
     assert tab.loc[tab["Varian"].str.startswith("baseline"), "Perubahan Peak HF (%)"].abs().max() == 0.0
     d107 = tab[(tab["Skenario"] == "S4") & tab["Varian"].str.startswith("d 107 mm (")]
@@ -113,17 +113,17 @@ def test_pressure_curve_case_values_and_status():
     al = mat[mat["Elektroda"] == "Al"].iloc[0]
     assert cu["Selisih relatif antar uji"] == pytest.approx(0.23, abs=0.03) and bool(cu["Dalam kriteria transfer"])
     assert al["Selisih relatif antar uji"] == pytest.approx(0.60, abs=0.05) and not bool(al["Dalam kriteria transfer"])
-    assert status.startswith("KP KONSISTEN UNTUK SEBAGIAN") and "bukan validasi gas" in status
+    assert status.startswith("kp konsisten untuk sebagian") and "bukan validasi gas" in status
 
 
 def test_pressure_curve_status_logic_follows_criteria():
     crit = g.load_criteria()
     _, _, s_loose = g.case_pressure_curves({**crit, "curve_kp_spread_max": 0.9})
-    assert s_loose.startswith("KP KONSISTEN ANTAR UJI")
+    assert s_loose.startswith("kp konsisten antar uji")
     _, _, s_tight = g.case_pressure_curves({**crit, "curve_kp_spread_max": 0.05})
-    assert s_tight.startswith("KP TIDAK KONSISTEN")
+    assert s_tight.startswith("kp tidak konsisten")
     _, _, s_dig = g.case_pressure_curves({**crit, "curve_digitization_peak_tol_mpa": 0.001})
-    assert s_dig == "DIGITALISASI TIDAK COCOK TABEL IV"
+    assert s_dig == "Digitalisasi tidak cocok dengan Tabel IV"
 
 
 def test_validation_matrix_never_claims_validated():
@@ -136,10 +136,10 @@ def test_validation_matrix_never_claims_validated():
     assert len(m) == 5
     m6 = g.validation_matrix(es, ks, is_, ss, en, kp, sn, cs, cv, cm)
     assert len(m6) == 6 and m6["Submodel"].str.startswith("Kurva tekanan").any()
-    assert "TERVALIDASI" not in set(m6["Status"])
-    assert m6.loc[m6["Submodel"].str.startswith("Konsentrasi"), "Status"].iloc[0] == "BELUM DIVALIDASI"
-    assert "TERVALIDASI" not in set(m["Status"])
-    assert m.loc[m["Submodel"].str.startswith("Konsentrasi"), "Status"].iloc[0] == "BELUM DIVALIDASI"
+    assert not any(x.lower().startswith("tervalidasi") for x in m6["Status"])
+    assert m6.loc[m6["Submodel"].str.startswith("Konsentrasi"), "Status"].iloc[0] == "Belum divalidasi"
+    assert not any(x.lower().startswith("tervalidasi") for x in m["Status"])
+    assert m.loc[m["Submodel"].str.startswith("Konsentrasi"), "Status"].iloc[0] == "Belum divalidasi"
 
 
 def test_u_arc_mc_comparison_small():

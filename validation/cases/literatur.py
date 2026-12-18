@@ -1,39 +1,43 @@
-"""Kasus validasi/verifikasi dari literatur (v3.3.0): tegangan busur, yield dekomposisi, model ruangan.
+"""Kasus validasi dan verifikasi dari literatur: tegangan busur, yield dekomposisi, model ruangan, konstanta hidrolisis.
 
-Data masukan memakai nilai TIPIKAL dari literatur, bukan data lokasi (GIS 150 kV Kota Pekanbaru), agar mudah dibuktikan.
+Masukan memakai nilai tipikal dari literatur, bukan data lokasi (GIS 150 kV Kota Pekanbaru), supaya mudah dibuktikan.
 
-Cakupan jujur:
-* V6 tegangan busur: membandingkan baseline dengan rentang yang dilaporkan untuk switchgear MV berisolasi gas. Bukan GIS 150 kV.
-* V7 yield dekomposisi: membandingkan G dengan yield SOF2 yang dilaporkan (Chu 1986 dan kutipannya). Pemeriksaan rentang,
-  ditambah cek orde besaran terhadap satu uji (Baker, EPRI EL-1646) dengan U dan tekanan tidak diketahui.
-* V8 verifikasi ruangan: model ODE vs solusi analitik pencampuran sempurna (kesetimbangan massa; peluruhan exp(-Q t/V),
-  bentuk yang sama dengan Appendix A FESHM 4240). Ini verifikasi numerik, bukan validasi terhadap pengukuran.
-* V9 cek kemasukakalan terhadap Sun dkk. (2024): pencampuran sempurna vs pengukuran sensor lantai; volume ruang dalam makalah
+Isi tiap kasus, apa adanya:
+* V6, tegangan busur: baseline dibandingkan dengan rentang yang dilaporkan untuk switchgear MV berisolasi gas. Bukan GIS 150 kV.
+* V7, yield dekomposisi: G dibandingkan dengan yield SOF2 yang dilaporkan (Chu 1986 dan kutipannya), plus cek orde besaran
+  terhadap satu uji (Baker, EPRI EL-1646) yang U busur dan tekanannya tidak diketahui.
+* V8, verifikasi ruangan: model ODE dibandingkan dengan solusi analitik pencampuran sempurna (kesetimbangan massa dan
+  peluruhan exp(-Q t/V), bentuk yang sama dengan Appendix A FESHM 4240). Ini verifikasi numerik, bukan validasi.
+* V9, cek terhadap Sun dkk. (2024): pencampuran sempurna dibandingkan dengan sensor lantai. Volume ruang di makalah
   tidak konsisten (250 vs 15,8 m3), jadi hasilnya hanya cek orde besaran.
+* V10, konstanta hidrolisis: k1 dan k2 di model dibandingkan dengan nilai literatur, ditambah cek numerik bahwa ODE
+  menghasilkan peluruhan orde satu yang benar.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from sf6gis.config import M_SF6, P_ATM, R_GAS, get_config
-from sf6gis.engine import GISConfig, arc_energy_j, run_deterministic_simulation
+from sf6gis.config import N_AVOGADRO, P_ATM, R_GAS, get_config
+from sf6gis.engine import GISConfig, arc_energy_j, calc_h2o_molar_conc, run_deterministic_simulation
 
+from .. import metrics
 from .gorenc2018 import DATA_DIR, load_criteria
 
 
 # ------------------------------------------------------------------------------------------------ V6 tegangan busur
 def u_arc_sources(energy_tbl: pd.DataFrame | None = None) -> pd.DataFrame:
     rows = [
-        ("Bjortuft dkk., CIRED 2005 (dibaca penuh)", "switchgear MV berisolasi gas, 16 kA, 1 s, elektroda Cu/Al/Fe",
-         250.0, 500.0, "satu rentang untuk semua bahan dan gas; tegangan per bahan tidak dirinci (energi disajikan relatif)"),
-        ("Dullni dkk., Feeling the pressure, ABB Review Special Report MV (dibaca penuh, hlm. 17-21)", "uji MV: ZX2 berisi udara, 39 kA, 1 s (300 V); kontainer 8 m3, 20 kA (400 V)",
-         300.0, 400.0, "tegangan fase-ke-tanah dari uji; penulis: belum tentu sama dengan tegangan busur, dan perlu uji pada switchgear serupa"),
+        ("Bjortuft dkk., CIRED 2005", "switchgear MV berisolasi gas, 16 kA, 1 s, elektroda Cu/Al/Fe",
+         250.0, 500.0, "satu rentang untuk semua bahan dan gas; tegangan per bahan tidak dirinci (energi hanya ditampilkan relatif)"),
+        ("Dullni dkk., Feeling the pressure, ABB Review Special Report MV, hlm. 17-21",
+         "uji MV: ZX2 berisi udara, 39 kA, 1 s (300 V); kontainer 8 m3, 20 kA (400 V)",
+         300.0, 400.0, "tegangan fase ke tanah dari uji; menurut penulisnya belum tentu sama dengan tegangan busur, dan perlu uji pada switchgear serupa"),
     ]
     if energy_tbl is not None:
         u = energy_tbl["U efektif uji (V)"]
         rows.append(("Gorenc dkk. 2018 (U efektif = E/(I t), Tabel IV)", "GIS 145 kV, 40 kA, 4 uji", float(u.min()), float(u.max()),
-                     "tegangan sumber uji ~600 V; U efektif adalah rata-rata, bukan tegangan busur terukur"))
+                     "tegangan sumber uji sekitar 600 V; U efektif adalah rata-rata, bukan tegangan busur yang diukur"))
     return pd.DataFrame(rows, columns=["Sumber", "Kondisi", "U min (V)", "U maks (V)", "Catatan"])
 
 
@@ -47,11 +51,11 @@ def case_u_arc_literature(config: dict | None = None, criteria: dict | None = No
     must = criteria["u_arc_baseline_must_be_within_literature_range"]
     gorenc_max = float(tbl["U maks (V)"].iloc[-1]) if energy_tbl is not None else None
     if inside or not must:
-        status = "DALAM RENTANG MV (batas atas, konservatif)" if u0 >= hi else "DALAM RENTANG MV"
+        status = "Dalam rentang MV (batas atas, konservatif)" if u0 >= hi else "Dalam rentang MV"
         if gorenc_max is not None and u0 > gorenc_max:
-            status += "; DI ATAS U efektif GIS Gorenc"
+            status += "; di atas U efektif GIS Gorenc"
     else:
-        status = "DI LUAR RENTANG LITERATUR"
+        status = "Di luar rentang literatur"
     return tbl, status
 
 
@@ -61,10 +65,10 @@ def load_yields() -> pd.DataFrame:
 
 
 def baker_check(config: dict, criteria: dict, g_yield: float | None = None) -> pd.DataFrame:
-    """Cek orde besaran: 15 kA, 133 ms, SOF2 sampai 2 % vol di 120 L (Baker, EPRI EL-1646, via Chu 1986).
+    """Cek orde besaran: 15 kA, 133 ms, SOF2 sampai 2 % vol di 120 L (Baker, EPRI EL-1646, lewat Chu 1986).
 
-    U busur dan tekanan gas tidak diketahui: dipakai rentang U literatur dan 1-4 bar absolut (asumsi). Membandingkan
-    N_dec model (semua produk) dengan mol SOF2 teramati.
+    U busur dan tekanan gas tidak diketahui, jadi dipakai rentang U literatur dan 1-4 bar absolut (asumsi). N_dec model
+    (semua produk) dibandingkan dengan mol SOF2 yang teramati.
     """
     g_yield = config["baseline"]["g_yield_mol_j"] if g_yield is None else g_yield
     u_lo, u_hi = config["monte_carlo_validation"]["u_arc_literatur_v"]
@@ -93,12 +97,12 @@ def case_yield_literature(config: dict | None = None, criteria: dict | None = No
     baker = baker_check(config, criteria)
     inside = lo <= g_nmol <= hi
     if inside and bool(baker["Dalam faktor kriteria"].iloc[0]):
-        status = "DALAM RENTANG LITERATUR" + ("; di atas median (konservatif)" if g_nmol > mid else "")
-        status += "; orde besaran cocok uji Baker"
+        status = "Dalam rentang literatur" + ("; di atas median (konservatif)" if g_nmol > mid else "")
+        status += "; orde besaran cocok dengan uji Baker"
     elif inside:
-        status = "DALAM RENTANG LITERATUR; orde besaran uji Baker TIDAK cocok"
+        status = "Dalam rentang literatur; orde besaran tidak cocok dengan uji Baker"
     else:
-        status = "DI LUAR RENTANG LITERATUR"
+        status = "Di luar rentang literatur"
     summary = pd.DataFrame([{"G model (nmol/J)": g_nmol, "Rentang SOF2 literatur min (nmol/J)": lo,
                              "Rentang maks (nmol/J)": hi, "Median titik tengah (nmol/J)": mid}])
     return tbl, summary, baker, status
@@ -109,7 +113,7 @@ def case_room_verification(config: dict | None = None, criteria: dict | None = N
     """Verifikasi numerik model ruangan terhadap solusi analitik pencampuran sempurna (tanpa reaksi)."""
     config = get_config() if config is None else config
     criteria = load_criteria() if criteria is None else criteria
-    # (a) kesetimbangan massa tanpa ventilasi dan tanpa reaksi: mol zat di zona = mol gas yang dilepas
+    # (a) kesetimbangan massa tanpa ventilasi dan tanpa reaksi: mol zat di zona sama dengan mol gas yang dilepas
     cfg = GISConfig.from_config(config, ach_normal=0.0, ach_emergency=0.0, k1_cm3_s=0.0, k2_cm3_s=0.0, k_wall_hf_s=0.0)
     df, meta = run_deterministic_simulation(cfg)
     k = (cfg.t_room_c + 273.15) * R_GAS / P_ATM * 1e6
@@ -131,7 +135,7 @@ def case_room_verification(config: dict | None = None, criteria: dict | None = N
     ok = (err_mass <= criteria["room_mass_balance_rtol"]) and bool((tbl["Selisih relatif"] <= criteria["room_decay_rtol"]).all())
     summary = pd.DataFrame([{"Galat relatif kesetimbangan massa": err_mass, "Maks galat relatif peluruhan": tbl["Selisih relatif"].max(),
                              "ach (1/jam)": ach, "t_e (s)": float(ref["time_s"])}])
-    return summary, tbl, ("TERVERIFIKASI SECARA NUMERIK (bukan validasi)" if ok else "VERIFIKASI GAGAL")
+    return summary, tbl, ("Verifikasi numerik OK (bukan validasi)" if ok else "Verifikasi gagal")
 
 
 # ------------------------------------------------------------------------------------------------ V9 Sun dkk. 2024
@@ -140,7 +144,7 @@ def load_sun() -> pd.DataFrame:
 
 
 def case_sun2024(criteria: dict | None = None):
-    """Pencampuran sempurna C = C0 exp(-Q t/V) vs sensor lantai Sun dkk. (2024), untuk dua kandidat volume."""
+    """Pencampuran sempurna C = C0 exp(-Q t/V) dibandingkan dengan sensor lantai Sun dkk. (2024), untuk dua kandidat volume."""
     criteria = load_criteria() if criteria is None else criteria
     obs = load_sun()
     q = criteria["sun_flow_m3_h"]
@@ -161,21 +165,93 @@ def case_sun2024(criteria: dict | None = None):
     tbl = pd.DataFrame(rows)
     v_ok = [v for v, ok in ok_by_v.items() if ok]
     if v_ok == [criteria["sun_volume_candidates_m3"][0]]:
-        status = "PLAUSIBEL HANYA JIKA V = 250 m3 (volume makalah tidak konsisten); bukan validasi"
+        status = "Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi"
     elif v_ok:
-        status = "PLAUSIBEL UNTUK V = " + ", ".join(f"{v:g}" for v in v_ok) + " m3; bukan validasi"
+        status = "Masuk akal untuk V = " + ", ".join(f"{v:g}" for v in v_ok) + " m3; bukan validasi"
     else:
-        status = "TIDAK PLAUSIBEL UNTUK KEDUA VOLUME"
+        status = "Tidak masuk akal untuk kedua volume"
     return tbl, status
 
 
-def literature_rows(u_status, y_status, room_status, sun_status, u_tbl, y_summary, room_sum, sun_tbl, criteria) -> list:
+def sun_metrics(sun_tbl: pd.DataFrame) -> pd.DataFrame:
+    """FB dan FAC2 untuk tiap kandidat volume. Hanya dua titik (30 dan 40 menit), jadi angkanya sekadar informasi."""
+    rows = []
+    for v, g in sun_tbl.groupby("Volume (m3)", sort=False):
+        o, p = g["C teramati lantai (ppm)"].to_numpy(), g["C pencampuran sempurna (ppm)"].to_numpy()
+        rows.append({"Volume (m3)": v, "FB": metrics.fractional_bias(o, p), "FAC2": metrics.fac2(o, p), "Jumlah titik": len(o)})
+    return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------------------------------------ V10 konstanta hidrolisis
+def _n_h2o_cm3(cfg_dict: dict) -> float:
+    """Kerapatan molekul H2O di udara ruangan (molekul/cm3) pada suhu dan RH baseline."""
+    b = cfg_dict["baseline"]
+    return calc_h2o_molar_conc(b["t_room_c"], b["rh_frac"]) * N_AVOGADRO * 1e-6
+
+
+def case_hydrolysis_parameters(config: dict | None = None, criteria: dict | None = None):
+    """Bandingkan k1 (SF4 + H2O) dan k2 (SOF2 + H2O) di model dengan literatur, dan cek peluruhan orde satu di ODE.
+
+    Mengembalikan (tabel parameter, tabel peluruhan, status). Rentang literatur diambil dari criteria.json.
+    Suhu ukur berbeda dari suhu ruangan (k1 diukur pada 350 K, k2 pada 298 K); ketergantungan suhu tidak dikoreksi.
+    """
+    config = get_config() if config is None else config
+    criteria = load_criteria() if criteria is None else criteria
+    b = config["baseline"]
+    n_h2o = _n_h2o_cm3(config)
+    k1, k2 = b["k1_cm3_s"], b["k2_cm3_s"]
+    k2_hi = config["monte_carlo"]["k2_cm3_s"][1]
+    k1_lo, k1_hi = criteria["hydrolysis_k1_literature_cm3_s"]
+    k2_lo, k2_hi_meas = criteria["hydrolysis_k2_measured_cm3_s"]
+    k2_mid = 0.5 * (k2_lo + k2_hi_meas)
+
+    def t_half(k):
+        return np.log(2.0) / (k * n_h2o)
+
+    ok_k1 = k1_lo <= k1 <= k1_hi
+    ok_k2 = k2_lo <= k2 <= k2_hi_meas
+    rows = [
+        ("k1, SF4 + H2O (model dasar)", k1, f"{k1_lo:.1e}-{k1_hi:.1e} (350 K)", "Sauers, dikutip Chu (1986)", t_half(k1),
+         "dalam rentang literatur" if ok_k1 else "di luar rentang literatur"),
+        ("k2, SOF2 + H2O (model dasar)", k2, f"({k2_mid * 1e23:.1f} +/- 0.3)e-23 (298 K)", "Van Brunt dan Sauers (1986)", t_half(k2),
+         "sesuai nilai terukur" if ok_k2 else "tidak sesuai nilai terukur"),
+        ("k2 tinggi (S3, S4, batas atas Monte Carlo)", k2_hi, "tidak ada; sekitar %.0e kali nilai terukur" % (k2_hi / k2_mid), "-", t_half(k2_hi),
+         "asumsi sensitivitas, tanpa sumber"),
+    ]
+    tbl = pd.DataFrame(rows, columns=["Konstanta", "Nilai (cm3/s)", "Literatur", "Sumber", "Waktu paruh di ruangan (s)", "Penilaian"])
+
+    # cek numerik: setelah pelepasan selesai, SF4 harus meluruh sebagai exp(-k1 n_H2O dt) bila tidak ada ventilasi dan k2 = 0
+    k1_test = 1.0e-21
+    cfg = GISConfig.from_config(config, ach_normal=0.0, ach_emergency=0.0, k1_cm3_s=k1_test, k2_cm3_s=0.0, k_wall_hf_s=0.0)
+    df, _ = run_deterministic_simulation(cfg)
+    t_ref = 600.0
+    ref = df.iloc[(df["time_s"] - t_ref).abs().argmin()]
+    drows = []
+    for t in (900.0, 1800.0, 2700.0, 3600.0):
+        r = df.iloc[(df["time_s"] - t).abs().argmin()]
+        pred = np.exp(-k1_test * n_h2o * (r["time_s"] - ref["time_s"]))
+        got = r["SF4_ppm"] / ref["SF4_ppm"]
+        drows.append({"t (s)": r["time_s"], "SF4(t)/SF4(t_ref) model": got, "exp(-k1 n dt) analitik": pred, "Selisih relatif": abs(got - pred) / pred})
+    dtbl = pd.DataFrame(drows)
+    ok_num = bool((dtbl["Selisih relatif"] <= criteria["hydrolysis_decay_rtol"]).all())
+
+    if ok_k1 and ok_k2 and ok_num:
+        status = "k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas)"
+    elif not ok_num:
+        status = "Cek numerik peluruhan gagal"
+    else:
+        status = "Ada konstanta dasar di luar literatur"
+    return tbl, dtbl, status
+
+
+def literature_rows(u_status, y_status, room_status, sun_status, u_tbl, y_summary, room_sum, sun_tbl, criteria,
+                    hyd_status=None, hyd_tbl=None, hyd_dtbl=None) -> list:
     """Baris tambahan matriks validasi (angka diambil dari tabel hasil)."""
     s = y_summary.iloc[0]
     v250 = sun_tbl[sun_tbl["Volume (m3)"] == criteria["sun_volume_candidates_m3"][0]]["Rasio model/teramati"]
     v158 = sun_tbl[sun_tbl["Volume (m3)"] == criteria["sun_volume_candidates_m3"][1]]["Rasio model/teramati"]
-    return [
-        ("Tegangan busur: baseline vs literatur MV", "Bjortuft 2005; Dullni 2014 (MV, bukan GIS 150 kV)",
+    rows = [
+        ("Tegangan busur: baseline vs literatur MV", "Bjortuft 2005; Dullni (ABB Review, MV, bukan GIS 150 kV)",
          f"U_arc baseline 500 V; rentang MV {u_tbl['U min (V)'].iloc[0]:.0f}-{u_tbl['U maks (V)'].iloc[0]:.0f} V",
          "baseline di dalam rentang literatur", u_status),
         ("Yield dekomposisi G", "Chu 1986 dan kutipannya; Baker (EPRI EL-1646) lewat Chu",
@@ -188,3 +264,11 @@ def literature_rows(u_status, y_status, room_status, sun_status, u_tbl, y_summar
          f"rasio model/teramati V=250 m3: {v250.min():.1f}-{v250.max():.1f}; V=15,8 m3: {v158.min():.1e}-{v158.max():.1e}",
          "rasio dalam faktor 3 pada t = 30 dan 40 menit", sun_status),
     ]
+    if hyd_status is not None and hyd_tbl is not None and hyd_dtbl is not None:
+        t = hyd_tbl
+        rows.append(("Konstanta hidrolisis k1, k2", "Sauers (lewat Chu 1986); Van Brunt dan Sauers 1986",
+                     f"k1 {t['Nilai (cm3/s)'].iloc[0]:.1e} (t1/2 {t['Waktu paruh di ruangan (s)'].iloc[0]:.1f} s); "
+                     f"k2 {t['Nilai (cm3/s)'].iloc[1]:.1e} (t1/2 {t['Waktu paruh di ruangan (s)'].iloc[1] / 3600:.0f} jam); "
+                     f"k2 tinggi {t['Nilai (cm3/s)'].iloc[2]:.1e} tanpa sumber; selisih peluruhan numerik maks {hyd_dtbl['Selisih relatif'].max():.1e}",
+                     "k1 dalam rentang literatur; k2 dasar dalam rentang terukur; selisih peluruhan <= 1e-3", hyd_status))
+    return rows

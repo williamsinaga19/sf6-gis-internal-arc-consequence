@@ -41,16 +41,16 @@ DEFAULT_CONFIG = {
         "m_sf6_init_kg": 59.0,      # massa SF6 satu kompartemen CB 3-fasa (asumsi skenario)
         "t_gis_k": 303.15,
         "i_fault_a": 40e3,          # arus hubung singkat (rating tipikal GIS 150 kV)
-        "u_arc_v": 500.0,           # batas ATAS rentang literatur 250-500 V (Bjortuft dkk. 2005, MV; konservatif: energi busur maksimum)
+        "u_arc_v": 500.0,           # batas atas rentang 250-500 V (Bjortuft dkk. 2005, switchgear MV), jadi skenario konservatif dengan energi busur terbesar
         "t_arc_s": 0.300,           # durasi busur (0.05 s normal; 0.30 s burn-through)
         "d_orifice_m": 0.050,       # diameter lubang/bursting disc (asumsi; tidak ada data produsen)
         "cd_orifice": 0.61,         # koefisien discharge sharp-edged orifice (CCPS)
         # kimia dan kinetika
-        "g_yield_mol_j": 600e-9,    # yield SOF2 elektroda Al (Chu, 1986); rentang literatur 90-650 nmol/J, jadi di ujung atas (konservatif)
-        "alpha_sf4": 0.50,          # fraksi awal SF4 dalam produk (sisanya SOF2); Yang 2021 menunjukkan SOF2 dominan
-        "k1_cm3_s": 2.0e-19,        # SF4 + H2O (literatur 0.9-2.6e-19; Zeng 2015 mengutip 1.5e-19)
-        "k2_cm3_s": 1.2e-23,        # SOF2 + H2O fasa gas (Van Brunt & Sauers 1986; Li 2016: sangat lambat)
-        "k_wall_hf_s": 0.0,         # rugi HF ke permukaan (0 = konservatif; Yang 2021: HF nyaris tak terdeteksi di breaker)
+        "g_yield_mol_j": 600e-9,    # yield SOF2 untuk elektroda Al (Chu, 1986); rentang literatur 90-650 nmol/J, jadi di ujung atas (konservatif)
+        "alpha_sf4": 0.50,          # fraksi awal SF4 dalam produk (sisanya SOF2); asumsi, tidak ada ukuran langsung. Yang 2021 menemukan SOF2 dominan di pemutus
+        "k1_cm3_s": 2.0e-19,        # SF4 + H2O (literatur 1,0-2,6e-19 cm3/s pada 350 K: Sauers via Chu 1986; Zeng 2015 mengutip 1,5e-19)
+        "k2_cm3_s": 1.2e-23,        # SOF2 + H2O fasa gas, (1,2 +/- 0,3)e-23 cm3/s pada 298 K (Van Brunt & Sauers 1986); Li 2016 juga menunjukkan sangat lambat
+        "k_wall_hf_s": 0.0,         # serapan HF ke permukaan (0 = diabaikan, konservatif). Uji pemadaman api mencatat HF turun karena terserap permukaan lembap, tetapi lajunya tidak ada
         # ruangan dan ventilasi
         "v_room_m3": 2860.32,
         "f_strat": 0.25,            # fraksi volume zona bawah (asumsi)
@@ -69,7 +69,7 @@ DEFAULT_CONFIG = {
                "overrides": {"t_arc_s": 0.050}},
         "S2": {"label": "S2: Burn-Through (300 ms, k2 fasa gas)",
                "overrides": {"t_arc_s": 0.300, "k2_cm3_s": 1.2e-23}},
-        # k2 = 4.0e-20 TIDAK punya sumber langsung: batas atas sensitivitas (asumsi), bukan nilai terukur
+        # k2 = 4.0e-20 tidak punya sumber: batas atas sensitivitas (asumsi), kira-kira 3000 kali nilai terukur
         "S3": {"label": "S3: Burn-Through (300 ms, k2 tinggi*)",
                "overrides": {"t_arc_s": 0.300, "k2_cm3_s": 4.0e-20}},
         "S4": {"label": "S4: Burn-Through (300 ms, k2 tinggi*, exhaust gagal)",
@@ -144,8 +144,8 @@ DEFAULT_CONFIG = {
     # ------------------------------------------------------------------ rentang U_arc, hanya dipakai bila diminta (analisis validasi)
     # Aliran acak terpisah: sampel masukan lain identik dengan Monte Carlo utama (U_arc utama tetap 500 V).
     # Segitiga (min, modus, maks) = (250, 350, 500) V. Rentang 250-500 V: tegangan busur uji busur internal switchgear MV berisolasi gas,
-    # bergantung bahan elektroda dan gas (Bjortuft dkk., CIRED 2005, 16 kA, dibaca penuh); modus 350 V ~ nilai tengah dua pengukuran Dullni dkk.
-    # (ABB Review Special Report MV, dibaca penuh: 300 V ZX2/udara dan 400 V kontainer 8 m3, tegangan fase-ke-tanah). Keduanya switchgear MV, bukan GIS 150 kV: ekstrapolasi ke busur yang lebih panjang
+    # bergantung bahan elektroda dan gas (Bjortuft dkk., CIRED 2005, 16 kA); modus 350 V ~ nilai tengah dua pengukuran Dullni dkk.
+    # (ABB Review Special Report MV: 300 V ZX2/udara dan 400 V kontainer 8 m3, tegangan fase-ke-tanah). Keduanya switchgear MV, bukan GIS 150 kV: ekstrapolasi ke busur yang lebih panjang
     # tidak terbukti (tegangan bisa lebih tinggi). Modus 350 V adalah pilihan penulis. 500 V = baseline (batas atas).
     "monte_carlo_validation": {
         "u_arc_v": (250.0, 350.0, 500.0),

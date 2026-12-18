@@ -1,0 +1,4 @@
+Konstanta,Nilai (cm3/s),Literatur,Sumber,Waktu paruh di ruangan (s),Penilaian
+"k1, SF4 + H2O (model dasar)",2e-19,1.0e-19-2.6e-19 (350 K),"Sauers, dikutip Chu (1986)",4.570490666168803,dalam rentang literatur
+"k2, SOF2 + H2O (model dasar)",1.2e-23,(1.2 +/- 0.3)e-23 (298 K),Van Brunt dan Sauers (1986),76174.84443614671,sesuai nilai terukur
+"k2 tinggi (S3, S4, batas atas Monte Carlo)",4e-20,tidak ada; sekitar 3e+03 kali nilai terukur,-,22.852453330844014,"asumsi sensitivitas, tanpa sumber"

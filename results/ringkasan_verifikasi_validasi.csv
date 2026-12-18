@@ -1,9 +1,9 @@
 Butir,Bukti,Status
-Verifikasi numerik,"9 uji (blowdown analitik, neraca S dan F, batas fisik, seed tetap)",TERVERIFIKASI
-Regresi fisika terhadap v1,Peak HF S1-S4 dan statistik Monte Carlo identik dengan v1,TERVERIFIKASI
-Satuan dan konstanta probit,"7/7 angka acuan sumber tereproduksi (RIVM, EPA Exh. V-4, Bevi ppmv vs mg/m3)",KONSISTEN DENGAN SUMBER
-Inventori produk vs IEEE (>1 % v),baseline 0.89 % mol; 1.2 % iterasi MC >= 1 %. IEEE tanpa energi/volume -> orde besar saja,INDIKATOR
-Energi busur vs Yang et al. (2024),100 % iterasi MC berada dalam 1e5-1e7 J,INDIKATOR
-Asfiksia (IEEE 19 % v),SF6 maks zona bawah 1.16 % v,TIDAK MENENTUKAN DI RUANGAN INI
-Konsentrasi HF/SO2/SOF2 di ruangan,Tidak ada data terukur internal arc yang dapat dipakai,BELUM DIVALIDASI
-"Yield G, diameter lubang, massa dan tekanan SF6, k2 tinggi",Asumsi skenario / batas atas sensitivitas,ASUMSI
+Verifikasi numerik,"9 uji (blowdown analitik, neraca S dan F, batas fisik, seed tetap)",Terverifikasi (numerik)
+Regresi fisika terhadap v1,Peak HF S1-S4 dan statistik Monte Carlo identik dengan v1,Terverifikasi (numerik)
+Satuan dan konstanta probit,"7/7 angka acuan sumber tereproduksi (RIVM, EPA Exh. V-4, Bevi ppmv vs mg/m3)",Sesuai sumber
+Jumlah produk vs kriteria IEEE (>1 % v),"baseline 0.89 % mol; 1.2 % iterasi MC >= 1 %. IEEE tidak memberi energi atau volume, jadi hanya orde besar",Indikator
+Energi busur vs Yang et al. (2024),100 % iterasi MC berada dalam 1e5-1e7 J,Indikator
+Asfiksia (IEEE 19 % v),SF6 maks zona bawah 1.16 % v,Tidak menentukan di ruangan ini
+Konsentrasi HF/SO2/SOF2 di ruangan,Tidak ada data ukur internal arc yang bisa dipakai,Belum divalidasi
+"Yield G, diameter lubang, massa dan tekanan SF6, k2 tinggi",Asumsi skenario / batas atas sensitivitas,Asumsi

@@ -1,33 +1,34 @@
 # Laporan Validasi (dibuat otomatis oleh `validation/run_all.py`)
 
-* Versi paket: `3.3.2` | seed Monte Carlo: 42 | N Monte Carlo: 1000
+* Versi paket: `3.4.0` | seed Monte Carlo: 42 | N Monte Carlo: 1000
 * Python 3.13.18, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5
-* Dibuat (UTC): 2026-12-18 17:27
-* Data acuan: `validation/data/` (tiap baris menyebut sumber dan halaman). Kriteria: `validation/criteria.json`.
+* Dibuat (UTC): 2026-12-18 18:37
+* Data acuan ada di `validation/data/` (tiap baris menyebut sumber dan halaman). Kriteria ada di `validation/criteria.json`.
 
 > **Baca ini dulu.** Satu-satunya makalah pengukuran GIS yang dipakai di sini (Gorenc dkk., 2018) memuat energi busur, kenaikan tekanan,
-> waktu buka *bursting disc*, dan massa erosi elektroda. Tidak ada pengukuran HF, SO₂, SOF₂ atau konsentrasi ruangan.
-> Dari literatur ditambahkan rentang tegangan busur (switchgear MV), rentang yield SOF₂, verifikasi numerik model ruangan, dan satu cek
-> kemasukakalan (Sun dkk., 2024). Semua masukan simulasi memakai nilai tipikal literatur, bukan data lokasi GIS 150 kV Kota Pekanbaru.
-> Karena itu **0 dari 10 submodel berstatus TERVALIDASI**. Laporan ini mencatat apa yang dapat dan tidak dapat diperiksa,
-> termasuk hasil yang gagal. Kalibrasi parameter ke data yang sama tidak boleh disebut validasi.
+> waktu buka *bursting disc*, dan massa erosi elektroda. Tidak ada pengukuran HF, SO₂, SOF₂ atau konsentrasi di ruangan.
+> Dari literatur lain ditambahkan rentang tegangan busur (switchgear MV), rentang yield SOF₂, konstanta hidrolisis, verifikasi numerik model ruangan,
+> dan satu cek terhadap data tracer (Sun dkk., 2024). Semua masukan simulasi memakai nilai tipikal dari literatur, bukan data GIS 150 kV Kota Pekanbaru.
+> Hasilnya: **0 dari 11 submodel berstatus tervalidasi**. Laporan ini mencatat apa yang bisa dan tidak bisa diperiksa,
+> termasuk yang tidak lolos. Kalibrasi parameter ke data yang sama tidak dihitung sebagai validasi.
 
 ## 1. Matriks validasi
 
 | Submodel | Data acuan | Hasil | Kriteria | Status |
 | --- | --- | --- | --- | --- |
 | Energi busur (U_arc 500 V) | Gorenc 2018 Tabel IV (4 uji, 40 kA) | rasio E model/uji 2.51-5.07; U efektif uji 99-199 V (sumber uji ~600 V) | rasio dalam faktor 2 | GAGAL (model konservatif) |
-| Kenaikan tekanan (rumus ruang tertutup) | Gorenc 2018 Tabel IV + Fig. 7 | kp tersirat uji 1-2: 0.82, 2.05 vs kp makalah 0.90, 2.35; uji 3-4 hanya batas bawah | selisih kp <= 15 % (uji disc tertutup) | KALIBRASI SAJA (bukan validasi) |
-| Kurva tekanan terukur (Fig. 7, digitalisasi) | Gorenc 2018 Fig. 7 a-d (4 uji) | puncak cocok Tabel IV (maks selisih 0.029 MPa); kp jendela antar uji Cu 0.76 dan 0.60 (selisih 23 %); Al 1.57 dan 0.85 (selisih 60 %) | digitalisasi dalam 0,05 MPa dari Tabel IV; selisih kp antar uji sama material <= 30 % | KP KONSISTEN UNTUK SEBAGIAN MATERIAL (kalibrasi, bukan validasi gas) |
-| Parameter pelepasan (d, Cd, jeda disc) | Gorenc 2018 (luas disc, Cd 0.7, jeda 0.18-0.65 s) | Peak HF berubah maks 0.1 % pada varian parameter | perubahan Peak HF < 10 % | TIDAK SENSITIF (Peak HF berubah < 10 %) |
-| Inventori produk dekomposisi | tidak ada analisis gas di makalah | G*E vs kriteria IEEE hanya ilustratif | - | TIDAK ADA DATA PRODUK (hipotesis ilustratif) |
-| Tegangan busur: baseline vs literatur MV | Bjortuft 2005; Dullni 2014 (MV, bukan GIS 150 kV) | U_arc baseline 500 V; rentang MV 250-500 V | baseline di dalam rentang literatur | DALAM RENTANG MV (batas atas, konservatif); DI ATAS U efektif GIS Gorenc |
-| Yield dekomposisi G | Chu 1986 dan kutipannya; Baker (EPRI EL-1646) lewat Chu | G 600 nmol/J; SOF2 literatur 90-650 nmol/J | G dalam rentang; cek orde besaran dalam faktor 10 | DALAM RENTANG LITERATUR; di atas median (konservatif); orde besaran cocok uji Baker |
-| Model ruangan vs solusi analitik | pencampuran sempurna (FESHM 4240 App. A) | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | galat massa <= 1e-4; galat peluruhan <= 1e-3 | TERVERIFIKASI SECARA NUMERIK (bukan validasi) |
-| Model ruangan vs Sun dkk. 2024 | sensor lantai uji kipas/pemulihan SF6 (1 uji, dibaca kasar dari gambar) | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | rasio dalam faktor 3 pada t = 30 dan 40 menit | PLAUSIBEL HANYA JIKA V = 250 m3 (volume makalah tidak konsisten); bukan validasi |
-| Konsentrasi HF/SO2/SOF2 di ruangan | tidak ada data terukur | - | FAC2, bias fraksional, NMSE (bila ada data) | BELUM DIVALIDASI |
+| Kenaikan tekanan (rumus ruang tertutup) | Gorenc 2018 Tabel IV + Fig. 7 | kp tersirat uji 1-2: 0.82, 2.05 vs kp makalah 0.90, 2.35; uji 3-4 hanya batas bawah | selisih kp <= 15 % (uji disc tertutup) | Kalibrasi saja, bukan validasi |
+| Kurva tekanan terukur (Fig. 7, digitalisasi) | Gorenc 2018 Fig. 7 a-d (4 uji) | puncak cocok Tabel IV (maks selisih 0.029 MPa); kp jendela antar uji Cu 0.76 dan 0.60 (selisih 23 %); Al 1.57 dan 0.85 (selisih 60 %) | digitalisasi dalam 0,05 MPa dari Tabel IV; selisih kp antar uji sama material <= 30 % | kp konsisten untuk sebagian material (kalibrasi, bukan validasi gas) |
+| Parameter pelepasan (d, Cd, jeda disc) | Gorenc 2018 (luas disc, Cd 0.7, jeda 0.18-0.65 s) | Peak HF berubah maks 0.1 % pada varian parameter | perubahan Peak HF < 10 % | Tidak sensitif (Peak HF berubah < 10 %) |
+| Inventori produk dekomposisi | tidak ada analisis gas di makalah | G*E vs kriteria IEEE hanya ilustratif | - | Belum ada data produk (hanya ilustrasi) |
+| Tegangan busur: baseline vs literatur MV | Bjortuft 2005; Dullni (ABB Review, MV, bukan GIS 150 kV) | U_arc baseline 500 V; rentang MV 250-500 V | baseline di dalam rentang literatur | Dalam rentang MV (batas atas, konservatif); di atas U efektif GIS Gorenc |
+| Yield dekomposisi G | Chu 1986 dan kutipannya; Baker (EPRI EL-1646) lewat Chu | G 600 nmol/J; SOF2 literatur 90-650 nmol/J | G dalam rentang; cek orde besaran dalam faktor 10 | Dalam rentang literatur; di atas median (konservatif); orde besaran cocok dengan uji Baker |
+| Model ruangan vs solusi analitik | pencampuran sempurna (FESHM 4240 App. A) | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | galat massa <= 1e-4; galat peluruhan <= 1e-3 | Verifikasi numerik OK (bukan validasi) |
+| Model ruangan vs Sun dkk. 2024 | sensor lantai uji kipas/pemulihan SF6 (1 uji, dibaca kasar dari gambar) | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | rasio dalam faktor 3 pada t = 30 dan 40 menit | Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi |
+| Konstanta hidrolisis k1, k2 | Sauers (lewat Chu 1986); Van Brunt dan Sauers 1986 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dalam rentang literatur; k2 dasar dalam rentang terukur; selisih peluruhan <= 1e-3 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas) |
+| Konsentrasi HF/SO2/SOF2 di ruangan | tidak ada data terukur | - | r >= 0,9; kemiringan 0,75-1,25; NMSE <= 0,25; |FB| <= 0,25 (ASTM D5157), bila ada data | Belum divalidasi |
 
-Catatan kriteria: Kriteria penerimaan ditetapkan di berkas ini SEBELUM skrip validasi dijalankan, tetapi rasio energi (model/uji) sudah terlihat pada eksplorasi awal sebelum berkas ini dibuat. Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode (hanya ada perkiraan kasar dari gambar); curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai masing-masing dalam +/-15 % dari rata-ratanya berselisih paling banyak 30 %). Perubahan kriteria harus lewat commit tersendiri. Penambahan v3.3.0 (kasus V6-V9, literatur): kriteria u_arc_*, yield_*, baker_*, room_*, sun_* ditetapkan sebelum kode kasus V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q = 30 menit; sekitar 1000 ppm pada 40 menit) dan rentang yield Chu sudah dibaca sebelum kriteria ditulis; faktor 3 dan 10 adalah pilihan penulis (orde besaran), bukan turunan statistik.
+Catatan tentang kriteria: Kriteria penerimaan ditulis di berkas ini sebelum skrip validasi dijalankan. Pengecualian yang perlu diketahui: (1) rasio energi model/uji sudah terlihat pada eksplorasi awal, sebelum berkas ini dibuat. (2) Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode; curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai yang masing-masing berada dalam 15 % dari rata-ratanya bisa berselisih sampai 30 %). (3) Kriteria u_arc_*, yield_*, baker_*, room_* dan sun_* (v3.3.0) ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q 30 menit, sekitar 1000 ppm pada menit ke-40) dan rentang yield Chu sudah dibaca lebih dulu; faktor 3 dan 10 adalah pilihan penulis, bukan hasil perhitungan statistik. (4) Kriteria hydrolysis_* (v3.4.0) ditulis sebelum kode V10 dijalankan, tetapi nilai k1 dan k2 di model sudah diketahui saat itu. room_data_acceptance mengikuti ASTM D5157 seperti dikutip Arnold dkk. (2017) dan belum dipakai pada data apa pun. Perubahan kriteria harus lewat commit tersendiri.
 
 ## 2. Energi busur dan tegangan busur (V1)
 
@@ -42,14 +43,14 @@ E/(I·t) adalah 99-199 V. Status: **GAGAL (model konservatif)**.
 | 3 | Cu | three-phase | 2.60 | 154.76 | 500.00 | 8.40 | 3.23 | tidak |
 | 4 | Al | three-phase | 2.95 | 199.32 | 500.00 | 7.40 | 2.51 | tidak |
 
-Cara membaca: baseline 500 V adalah asumsi skenario yang konservatif terhadap data ini, bukan nilai yang didukung data. Makalah menyebut sumber
-tegangan uji dibatasi sekitar 600 V (celah awal 3-4 mm) dan menyatakan uji tipe dapat mencapai energi hingga sepuluh kali lebih besar,
-jadi 99-199 V bukan batas atas fisik busur gangguan nyata. Dampak pilihan U_arc terhadap keluaran dihitung di bagian 6.
+Artinya, baseline 500 V adalah asumsi skenario yang konservatif terhadap data ini, bukan nilai yang didukung data. Makalah menyebut sumber
+tegangan uji dibatasi sekitar 600 V (celah awal 3-4 mm) dan menyatakan uji tipe bisa mencapai energi hingga sepuluh kali lebih besar,
+jadi 99-199 V bukan batas atas fisik untuk busur gangguan nyata. Pengaruh pilihan U_arc terhadap keluaran dihitung di bagian 6.
 
 ## 3. Kenaikan tekanan dan faktor kp (V2)
 
-Rumus ruang tertutup gas ideal, ΔP = (κ−1)·kp·E/V (Gorenc dkk., pers. 2-3), dibalik untuk membaca kp dari ΔP terukur (`src/sf6gis/pressure.py`).
-Status: **KALIBRASI SAJA (bukan validasi)**.
+Rumus ruang tertutup untuk gas ideal, ΔP = (κ−1)·kp·E/V (Gorenc dkk., pers. 2-3), dibalik untuk mencari kp dari ΔP terukur (`src/sf6gis/pressure.py`).
+Status: **Kalibrasi saja, bukan validasi**.
 
 | Uji | Elektroda | dP uji (MPa) | P maks abs (MPa) | Disc terbuka setelah busur padam | kp tersirat (rumus tertutup) | kp makalah (Fig. 7) | Selisih relatif | dP rumus dengan kp makalah (MPa) | Dalam toleransi | Catatan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -58,16 +59,16 @@ Status: **KALIBRASI SAJA (bukan validasi)**.
 | 3 | Cu | 0.40 | 1.00 | tidak | 0.51 | 0.90 | -0.43 | 0.70 | tidak | batas bawah: disc terbuka sebelum busur padam |
 | 4 | Al | 0.85 | 1.45 | tidak | 0.96 | 2.30 | -0.58 | 2.04 | tidak | batas bawah: disc terbuka sebelum busur padam |
 
-Cara membaca: untuk uji 1-2 kp tersirat berselisih 9 % dan 13 % dari kp
-hasil kecocokan makalah, sehingga pembacaan Tabel IV dan rumus konsisten dengan makalah. Namun puncak tekanan uji 1-2 berada di sekitar tekanan pecah disc,
-dan pada uji 3-4 disc terbuka sebelum busur padam, sehingga kp tersirat hanyalah batas bawah. kp adalah parameter hasil kecocokan per uji
+Artinya: untuk uji 1-2, kp yang tersirat berselisih 9 % dan 13 % dari kp
+hasil kecocokan makalah, jadi pembacaan Tabel IV dan rumusnya konsisten dengan makalah. Tetapi puncak tekanan uji 1-2 ada di sekitar tekanan pecah *disc*,
+dan di uji 3-4 *disc* terbuka sebelum busur padam, sehingga kp tersirat hanya batas bawah. kp adalah parameter hasil kecocokan per uji
 (Cu 0.9, Al 2.35); model konsekuensi ini tidak memprediksinya.
 
 
 ## 3a. Kurva tekanan terukur Fig. 7 (digitalisasi)
 
-Kurva P1 terukur dan hitung pada Fig. 7 a-d didigitalisasi (`validation/tools/digitize_fig7.py`, data di `validation/data/gorenc2018_fig7_curves.csv`;
-pemeriksaan visual di `validation/results/fig7_digitasi_cek.png`). Ketelitian dasar 1 piksel (0,002 s dan 0,002-0,006 MPa). Status: **KP KONSISTEN UNTUK SEBAGIAN MATERIAL (kalibrasi, bukan validasi gas)**.
+Kurva P1 terukur dan hasil hitung di Fig. 7 a-d didigitalisasi (`validation/tools/digitize_fig7.py`, data di `validation/data/gorenc2018_fig7_curves.csv`,
+pengecekan visual di `validation/results/fig7_digitasi_cek.png`). Ketelitian dasarnya 1 piksel (0,002 s dan 0,002-0,006 MPa). Status: **kp konsisten untuk sebagian material (kalibrasi, bukan validasi gas)**.
 
 | Uji | Elektroda | P awal (MPa abs) | dP puncak digitalisasi (MPa) | dP Tabel IV (MPa) | Selisih (MPa) | Digitalisasi cocok Tabel IV | Jendela tertutup (s) | dP di akhir jendela (MPa) | Kenaikan setelah busur padam (MPa) | kp jendela (daya konstan) | kp makalah (Fig. 7) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -76,25 +77,25 @@ pemeriksaan visual di `validation/results/fig7_digitasi_cek.png`). Ketelitian da
 | 3 | Cu | 0.61 | 0.43 | 0.40 | 0.03 | ya | 0.38 | 0.42 | - | 0.60 | 0.90 |
 | 4 | Al | 0.61 | 0.85 | 0.85 | -0.00152 | ya | 0.18 | 0.36 | - | 0.85 | 2.30 |
 
-* **Digitalisasi:** puncak P1 dikurangi tekanan awal cocok dengan ΔP Tabel IV dalam 0.029 MPa (kriteria 0.05 MPa).
-* **Tekanan terus naik setelah busur padam** pada uji dengan *disc* masih tertutup: +0.03 MPa (uji 1) dan
-  +0.08 MPa (uji 2). Jadi ΔP di akhir busur lebih kecil dari ΔP puncak Tabel IV, dan rumus ruang tertutup
-  yang memakai ΔP puncak memberi kp yang bergantung pada saat tekanan dibaca.
-* **kp per jendela tertutup** (dari awal sampai min(t busur, t buka *disc*), daya busur dianggap konstan, asumsi kasar): Cu uji 1 dan 3: 0.76 dan 0.60
-  (selisih relatif 23 %, kriteria 30 %, lolos);
+* **Digitalisasi:** puncak P1 dikurangi tekanan awal cocok dengan ΔP di Tabel IV dalam 0.029 MPa (kriteria 0.05 MPa).
+* **Tekanan masih naik setelah busur padam** pada uji yang *disc*-nya masih tertutup: +0.03 MPa (uji 1) dan
+  +0.08 MPa (uji 2). Jadi ΔP di akhir busur lebih kecil dari ΔP puncak di Tabel IV, dan kp yang dihitung
+  dengan rumus ruang tertutup dari ΔP puncak tergantung pada kapan tekanan dibaca.
+* **kp per jendela tertutup** (dari awal sampai yang lebih kecil antara durasi busur dan waktu buka *disc*, daya busur dianggap konstan, asumsi kasar): Cu uji 1 dan 3: 0.76 dan 0.60
+  (selisih 23 %, kriteria 30 %, lolos);
   Al uji 2 dan 4: 1.57 dan 0.85 (selisih 60 %, tidak lolos).
-  kp makalah: Cu 0.9 dan 0.9; Al 2.35 dan 2.3.
-* **Cara membaca:** kp makalah konsisten antar uji dengan material sama (Cu 0.9 dan 0.9; Al 2.35 dan 2.3), dan pada kecocokan seluruh kurva makalah memakai model pelepasan ke enklosur.
-  Dari jendela tertutup dengan daya konstan, kp Cu (0.76 dan 0.60) lolos kriteria transfer tetapi lebih rendah dari kp makalah,
+  kp dari makalah: Cu 0.9 dan 0.9, Al 2.35 dan 2.3.
+* **Artinya:** kp dari makalah konsisten antar uji untuk material yang sama (Cu 0.9 dan 0.9; Al 2.35 dan 2.3), dan makalah mencocokkan seluruh kurva dengan model pelepasan ke enklosur.
+  Dari jendela tertutup dengan daya konstan, kp Cu (0.76 dan 0.60) lolos kriteria tetapi lebih rendah dari kp makalah,
   dan kp Al (1.57 dan 0.85) tidak lolos. Pada uji 4 tekanan masih naik dari 0.36 MPa saat *disc* terbuka (0,18 s)
-  sampai 0.85 MPa di akhir busur, jadi daya busur tidak konstan (atau energi masih dilepas ke gas) dan hanya sebagian energi masuk jendela.
-  Data ini tidak cukup untuk memindahkan kp antar jenis gangguan untuk Al tanpa profil daya busur terhadap waktu. Ini hanya soal tekanan; model konsekuensi ini tidak memakai kp.
+  sampai 0.85 MPa di akhir busur, jadi daya busur tidak konstan (atau energi masih masuk ke gas) dan hanya sebagian energi yang masuk ke jendela.
+  Data ini tidak cukup untuk memindahkan kp antar jenis gangguan pada Al tanpa profil daya busur terhadap waktu. Ini hanya soal tekanan; model konsekuensi ini tidak memakai kp.
 
 ## 4. Inventori produk dekomposisi (V3)
 
-Makalah tidak melaporkan analisis gas. Tabel ini hanya menunjukkan orde besar G·E terhadap isi SF₆ kompartemen uji (0,6 MPa, 0,3 m³; suhu diasumsikan
-76.4 mol pada suhu baseline), kriteria IEEE "heavily arced" (1 % mol), dan hipotesis ilustratif bahwa Al yang tererosi
-mengonsumsi SF₆ lewat 2 Al + 3 SF₆ → 2 AlF₃ + 3 SF₄ (stoikiometri penyederhanaan; fraksi Al yang bereaksi tidak dilaporkan). Status: **TIDAK ADA DATA PRODUK (hipotesis ilustratif)**.
+Makalah tidak melaporkan analisis gas. Tabel ini hanya menunjukkan orde besar G·E dibandingkan isi SF₆ kompartemen uji (0,6 MPa, 0,3 m³; sekitar
+76.4 mol pada suhu baseline), kriteria IEEE "heavily arced" (1 % mol), dan hipotesis ilustrasi bahwa Al yang tererosi
+mengonsumsi SF₆ lewat 2 Al + 3 SF₆ → 2 AlF₃ + 3 SF₄ (stoikiometri disederhanakan; fraksi Al yang bereaksi tidak dilaporkan). Status: **Belum ada data produk (hanya ilustrasi)**.
 
 | Uji | Elektroda | N SF6 kompartemen (mol) | G*E (mol) | G*E / N SF6 (% mol) | Kriteria IEEE heavily arced (% mol) | Al tererosi (mol) | SF6 terpakai oleh Al, fraksi 0.1 (mol) | SF6 terpakai oleh Al, fraksi 1 (mol) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -105,8 +106,8 @@ mengonsumsi SF₆ lewat 2 Al + 3 SF₆ → 2 AlF₃ + 3 SF₄ (stoikiometri peny
 
 ## 5. Parameter pelepasan: diameter lubang, Cd, jeda disc (V4)
 
-Model memakai d = 50 mm dan Cd = 0,61 (asumsi). Makalah memberi luas disc 0,009 m² (d setara sekitar 107 mm), Cd hasil kecocokan 0,7, dan waktu buka disc
-0,18-0,65 s. Varian-varian ini dijalankan sebagai sensitivitas pada skenario S2 dan S4 (bukan kalibrasi). Status: **TIDAK SENSITIF (Peak HF berubah < 10 %)**.
+Model memakai d = 50 mm dan Cd = 0,61 (asumsi). Makalah memberi luas *disc* 0,009 m² (d setara sekitar 107 mm), Cd hasil kecocokan 0,7, dan waktu buka *disc*
+0,18-0,65 s. Varian-varian ini dijalankan sebagai sensitivitas pada skenario S2 dan S4 (bukan kalibrasi). Status: **Tidak sensitif (Peak HF berubah < 10 %)**.
 
 | Skenario | Varian | tau choked (s) | Peak HF (ppm) | Perubahan Peak HF (%) | Pf 30m BEVI (%) | Pf 30m CCPS (%) | Pf 30m AEGL-n2 (%) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -125,13 +126,13 @@ Model memakai d = 50 mm dan Cd = 0,61 (asumsi). Makalah memberi luas disc 0,009 
 | S4 | jeda disc 0.65 s (uji terlambat) | 16.65 | 308.25 | 1.47e-05 | 4.44 | 33.43 | 28.47 |
 | S4 | d 107 mm + Cd 0.7 + jeda 0.65 s | 3.17 | 308.27 | 0.00554 | 4.48 | 34.00 | 28.57 |
 
-Cara membaca: waktu pengosongan kompartemen (τ) hanya detik, sedangkan puncak HF di ruangan terbentuk pada skala menit oleh pengenceran dan hidrolisis.
-Karena itu asumsi diameter lubang, Cd, dan jeda disc hampir tidak memengaruhi keluaran ruangan. Ini temuan sensitivitas, bukan bukti bahwa nilai-nilai itu benar.
+Artinya: kompartemen kosong dalam hitungan detik (τ), sedangkan puncak HF di ruangan terbentuk dalam hitungan menit lewat pengenceran dan hidrolisis.
+Karena itu diameter lubang, Cd, dan jeda *disc* hampir tidak memengaruhi keluaran ruangan. Ini temuan sensitivitas, bukan bukti bahwa nilai-nilainya benar.
 
-## 6. U_arc sebagai rentang pada Monte Carlo (V5)
+## 6. U_arc sebagai rentang di Monte Carlo (V5)
 
 Monte Carlo utama memakai U_arc = 500 V (batas atas rentang literatur MV). Di bawah ini U_arc diambil dari distribusi segitiga
-[250.0, 350.0, 500.0] V (rentang literatur MV; modus 350 V pilihan penulis), dengan aliran acak terpisah dan sampel masukan lain identik.
+[250.0, 350.0, 500.0] V (rentang literatur MV; modus 350 V adalah pilihan penulis), dengan aliran acak terpisah dan sampel masukan lain yang identik.
 
 | Kejadian | P, U_arc 500 V (%) | P, U_arc segitiga (250.0, 350.0, 500.0) (%) |
 | --- | --- | --- |
@@ -144,7 +145,7 @@ Monte Carlo utama memakai U_arc = 500 V (batas atas rentang literatur MV). Di ba
 | Peak HF rata-rata (ppm) | 59.89 | 43.71 |
 | Peak HF P95 (ppm) | 149.72 | 109.75 |
 
-Sebagai pembanding, rentang berbasis U efektif Gorenc (GIS 145 kV) [100.0, 200.0, 500.0] V (modus 200 V = asumsi):
+Sebagai pembanding, rentang yang diturunkan dari U efektif Gorenc (GIS 145 kV), [100.0, 200.0, 500.0] V (modus 200 V adalah asumsi):
 
 | Kejadian | P, U_arc 500 V (%) | P, U_arc segitiga (100.0, 200.0, 500.0) (%) |
 | --- | --- | --- |
@@ -157,32 +158,33 @@ Sebagai pembanding, rentang berbasis U efektif Gorenc (GIS 145 kV) [100.0, 200.0
 | Peak HF rata-rata (ppm) | 59.89 | 31.55 |
 | Peak HF P95 (ppm) | 149.72 | 82.19 |
 
-Cara membaca: kolom kiri adalah Monte Carlo utama. Selisih kedua kolom menunjukkan seberapa besar pilihan U_arc menggeser probabilitas pelampauan.
-Rentang MV adalah data switchgear MV, bukan pengukuran gangguan GIS 150 kV.
-## 7. Bukti dari literatur (V6-V9)
+Kolom kiri adalah Monte Carlo utama. Selisih antar kolom menunjukkan seberapa jauh pilihan U_arc menggeser probabilitas pelampauan.
+Rentang MV berasal dari uji switchgear MV, bukan dari pengukuran gangguan GIS 150 kV. Keputusan untuk model ini: baseline tetap 500 V sebagai skenario konservatif,
+dan rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
+## 7. Bukti dari literatur (V6 sampai V10)
 
-Masukan memakai nilai tipikal dari literatur, bukan data lokasi. Kriteria ada di `validation/criteria.json` (ditetapkan sebelum kasus dijalankan).
+Masukan memakai nilai tipikal dari literatur, bukan data lokasi. Kriteria ada di `validation/criteria.json` dan ditulis sebelum kasusnya dijalankan.
 
 ### V6 Tegangan busur
 
 | Sumber | Kondisi | U min (V) | U maks (V) | Catatan |
 | --- | --- | --- | --- | --- |
-| Bjortuft dkk., CIRED 2005 (dibaca penuh) | switchgear MV berisolasi gas, 16 kA, 1 s, elektroda Cu/Al/Fe | 250.00 | 500.00 | satu rentang untuk semua bahan dan gas; tegangan per bahan tidak dirinci (energi disajikan relatif) |
-| Dullni dkk., Feeling the pressure, ABB Review Special Report MV (dibaca penuh, hlm. 17-21) | uji MV: ZX2 berisi udara, 39 kA, 1 s (300 V); kontainer 8 m3, 20 kA (400 V) | 300.00 | 400.00 | tegangan fase-ke-tanah dari uji; penulis: belum tentu sama dengan tegangan busur, dan perlu uji pada switchgear serupa |
-| Gorenc dkk. 2018 (U efektif = E/(I t), Tabel IV) | GIS 145 kV, 40 kA, 4 uji | 98.61 | 199.32 | tegangan sumber uji ~600 V; U efektif adalah rata-rata, bukan tegangan busur terukur |
+| Bjortuft dkk., CIRED 2005 | switchgear MV berisolasi gas, 16 kA, 1 s, elektroda Cu/Al/Fe | 250.00 | 500.00 | satu rentang untuk semua bahan dan gas; tegangan per bahan tidak dirinci (energi hanya ditampilkan relatif) |
+| Dullni dkk., Feeling the pressure, ABB Review Special Report MV, hlm. 17-21 | uji MV: ZX2 berisi udara, 39 kA, 1 s (300 V); kontainer 8 m3, 20 kA (400 V) | 300.00 | 400.00 | tegangan fase ke tanah dari uji; menurut penulisnya belum tentu sama dengan tegangan busur, dan perlu uji pada switchgear serupa |
+| Gorenc dkk. 2018 (U efektif = E/(I t), Tabel IV) | GIS 145 kV, 40 kA, 4 uji | 98.61 | 199.32 | tegangan sumber uji sekitar 600 V; U efektif adalah rata-rata, bukan tegangan busur yang diukur |
 
-Status: **DALAM RENTANG MV (batas atas, konservatif); DI ATAS U efektif GIS Gorenc**. Kedua sumber MV dibaca penuh. Tegangan busur GIS 150 kV yang lebih panjang bisa lebih tinggi,
-sedangkan U efektif Gorenc lebih rendah dari rentang MV. Baseline 500 V adalah batas atas, jadi konservatif untuk energi busur.
+Status: **Dalam rentang MV (batas atas, konservatif); di atas U efektif GIS Gorenc**. Kedua sumber MV di atas adalah uji switchgear MV. Busur di GIS 150 kV lebih panjang dan bisa bertegangan lebih tinggi,
+sedangkan U efektif Gorenc justru lebih rendah dari rentang MV. Baseline 500 V ada di batas atas, jadi energi busurnya konservatif.
 
 ### V7 Yield dekomposisi
 
 | sumber | kondisi | elektroda | produk | yield_min_nmol_j | yield_max_nmol_j | dipakai_rentang | cara_baca |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Boudene dkk. (dikutip Chu 1986 Tabel 3) | 500 A; 60 V; 40-80 ms | Cu-W | SOF2 | 90 | 90 | 1 | sekunder via Chu 1986 (dibaca penuh) |
-| Chu 1986 (eksperimen sendiri) | 8-25 kA; GC/MS | Al | SOF2 | 600 | 600 | 1 | primer di Chu 1986 (dibaca penuh) |
-| Hirooka dkk. (dikutip Chu 1986 Tabel 3) | 30 kA; NMR | Al | SOF2 | 650 | 650 | 1 | sekunder via Chu 1986 (dibaca penuh) |
+| Boudene dkk. (dikutip Chu 1986 Tabel 3) | 500 A; 60 V; 40-80 ms | Cu-W | SOF2 | 90 | 90 | 1 | sekunder via Chu 1986 (teks lengkap dibaca) |
+| Chu 1986 (eksperimen sendiri) | 8-25 kA; GC/MS | Al | SOF2 | 600 | 600 | 1 | primer di Chu 1986 (teks lengkap dibaca) |
+| Hirooka dkk. (dikutip Chu 1986 Tabel 3) | 30 kA; NMR | Al | SOF2 | 650 | 650 | 1 | sekunder via Chu 1986 (teks lengkap dibaca) |
 | Kulseta (dikutip Chu 1986 Tabel 3) | 3.7-38 kA | Al/Cu | SOF2 | 100 | 500 | 1 | sekunder via Chu 1986; teks Chu: Al 3-5x Cu dan bergantung arus |
-| Chu 1986 (busur gangguan GIS) | busur gangguan | Al/Cu | SOF2 | 300 | 450 | 1 | primer di Chu 1986 (dibaca penuh) |
+| Chu 1986 (busur gangguan GIS) | busur gangguan | Al/Cu | SOF2 | 300 | 450 | 1 | primer di Chu 1986 (teks lengkap dibaca) |
 | Tominaga dkk. (dikutip Chu 1986 Tabel 3) | 30 kA | Al | total produk | 630 | 630 | 0 | total semua produk; tidak dipakai untuk rentang SOF2 |
 | Tokuyama dkk. (dikutip Chu 1986 Tabel 3) | - | Cu-W | total produk | 40 | 130 | 0 | OCR tabel tidak jelas; tidak dipakai |
 
@@ -190,16 +192,16 @@ sedangkan U efektif Gorenc lebih rendah dari rentang MV. Baseline 500 V adalah b
 | --- | --- | --- | --- |
 | 600.00 | 90.00 | 650.00 | 375.00 |
 
-Cek orde besaran terhadap satu uji (Baker, 15 kA, 133 ms, SOF₂ sampai 2 % vol di 120 L, dikutip lewat Chu 1986); U busur dan tekanan gas tidak
-diketahui sehingga dipakai rentang U literatur dan 1-4 bar absolut (asumsi):
+Sebagai cek orde besaran dipakai satu uji (Baker, 15 kA, 133 ms, SOF₂ sampai 2 % vol di bejana 120 L, dikutip lewat Chu 1986). U busur dan tekanan gas
+di uji itu tidak diketahui, jadi dipakai rentang U literatur dan 1-4 bar absolut (asumsi):
 
 | E busur (MJ) | N dekomposisi model (mol) | SOF2 teramati, 2 % vol (mol) | Rasio model/teramati min | Rasio model/teramati maks | Dalam faktor kriteria |
 | --- | --- | --- | --- | --- | --- |
 | 0.50-1.00 | 0.30-0.60 | 0.10-0.39 | 0.76 | 6.08 | ya |
 
-Status: **DALAM RENTANG LITERATUR; di atas median (konservatif); orde besaran cocok uji Baker**. Yield bergantung pada elektroda (Al 3-5 kali Cu) dan arus, jadi satu nilai G hanya mewakili elektroda Al.
-Yield HF dan SO₂ langsung tidak ada di literatur yang dibaca: keduanya dilaporkan sangat rendah dalam busur dan dianggap produk hidrolisis,
-sehingga jalur hidrolisis konsisten secara kualitatif, belum terkuantifikasi.
+Status: **Dalam rentang literatur; di atas median (konservatif); orde besaran cocok dengan uji Baker**. Yield bergantung pada elektroda (Al sekitar 3-5 kali Cu) dan arus, jadi satu nilai G hanya mewakili elektroda Al.
+Yield HF dan SO₂ yang diukur langsung tidak ditemukan. Di dalam busur keduanya hanya berupa jejak dan dianggap hasil hidrolisis, jadi jalur
+hidrolisis cocok secara kualitatif tetapi belum ada angkanya. Hasil uji Baker sendiri baru diketahui dari abstrak dan kutipan Chu.
 
 ### V8 Verifikasi model ruangan
 
@@ -214,10 +216,10 @@ sehingga jalur hidrolisis konsisten secara kualitatif, belum terkuantifikasi.
 | 2697.26 | 0.37 | 0.37 | 7.52e-08 |
 | 3600.00 | 0.22 | 0.22 | 3.31e-08 |
 
-Status: **TERVERIFIKASI SECARA NUMERIK (bukan validasi)**. Ini membuktikan ODE ruangan menghitung dengan benar solusi pencampuran sempurna (kesetimbangan massa; peluruhan exp(-ach t),
-bentuk yang sama dengan Appendix A FESHM 4240). Itu tidak membuktikan bahwa pencampuran sempurna benar untuk ruangan nyata: FESHM sendiri menyatakan stratifikasi tidak boleh dipakai untuk mengurangi risiko.
+Status: **Verifikasi numerik OK (bukan validasi)**. Ini menunjukkan ODE ruangan menghitung solusi pencampuran sempurna dengan benar (kesetimbangan massa, dan peluruhan exp(-ach·t)
+seperti di Appendix A FESHM 4240). Ini tidak menunjukkan bahwa pencampuran sempurna cocok untuk ruangan nyata. FESHM sendiri mengingatkan agar stratifikasi tidak dipakai untuk mengurangi risiko.
 
-### V9 Cek kemasukakalan terhadap Sun dkk. (2024)
+### V9 Cek terhadap Sun dkk. (2024)
 
 | Volume (m3) | tau = V/Q (menit) | t (menit) | C teramati lantai (ppm) | C pencampuran sempurna (ppm) | Rasio model/teramati | Dalam faktor kriteria |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -226,14 +228,68 @@ bentuk yang sama dengan Appendix A FESHM 4240). Itu tidak membuktikan bahwa penc
 | 15.80 | 1.90 | 30 | 1500 | 0.00109 | 7.26e-07 | tidak |
 | 15.80 | 1.90 | 40 | 1000 | 5.57e-06 | 5.57e-09 | tidak |
 
-Status: **PLAUSIBEL HANYA JIKA V = 250 m3 (volume makalah tidak konsisten); bukan validasi**. Volume ruang di makalah tidak konsisten (250 m³ di bagian 2.1, 15,8 m³ di bagian 3.1). Debit 500 m³/jam adalah
-pemulihan SF₆ lewat perangkat, bukan pengenceran udara segar. Nilai teramati dibaca kasar dari gambar (tidak didigitalisasi) dan
-sensor lantai lebih rendah dari prediksi pencampuran sempurna (stratifikasi, pengambilan di dekat lantai). Satu uji, satu ruangan: hanya orde besaran.
+Status: **Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi**. Volume ruang di makalah tidak konsisten (250 m³ di bagian 2.1, 15,8 m³ di bagian 3.1). Debit 500 m³/jam adalah
+pemulihan SF₆ lewat perangkat, bukan pengenceran dengan udara segar. Nilai teramati dibaca kasar dari gambar (tidak didigitalisasi).
+Hanya satu uji di satu ruangan, jadi ini sekadar cek orde besaran.
 
-## 8. Yang belum dapat divalidasi
+Ukuran standar untuk dua titik itu (30 dan 40 menit), hanya sebagai informasi karena terlalu sedikit titik untuk dinilai dengan kriteria ASTM:
 
-* Konsentrasi HF, SO₂, SOF₂ di ruangan, hidrolisis SF₄ dan SOF₂, dan efek ventilasi: tidak ada data terukur *internal arc* yang ditemukan.
-  Data yang dibutuhkan: gas ruangan (ppm terhadap waktu) dari uji arc atau kejadian nyata. Untuk submodel ruangan saja, satu percobaan
-  tracer/kebocoran dengan volume, debit, dan sensor yang terdokumentasi lengkap (Sun dkk. 2024 belum memenuhi syarat itu).
-* Probit: konsistensi dengan sumbernya diperiksa di notebook 01 (bagian 6), bukan terhadap kejadian nyata.
-* Volume, massa SF₆, tekanan, dan geometri lubang GIS 150 kV Kota Pekanbaru: asumsi skenario.
+| Volume (m3) | FB | FAC2 | Jumlah titik |
+| --- | --- | --- | --- |
+| 250.00 | -0.69 | 0.50 | 2.00 |
+| 15.80 | 2.00 | 0 | 2.00 |
+
+Untuk V = 250 m³, FB = -0.69 (negatif berarti model lebih tinggi dari pengukuran) dan FAC2 = 0.5. Kriteria pass/fail V9 tetap faktor 3
+seperti yang ditulis di `criteria.json`.
+
+### V10 Konstanta hidrolisis
+
+| Konstanta | Nilai (cm3/s) | Literatur | Sumber | Waktu paruh di ruangan (s) | Penilaian |
+| --- | --- | --- | --- | --- | --- |
+| k1, SF4 + H2O (model dasar) | 2e-19 | 1.0e-19-2.6e-19 (350 K) | Sauers, dikutip Chu (1986) | 4.57 | dalam rentang literatur |
+| k2, SOF2 + H2O (model dasar) | 1.2e-23 | (1.2 +/- 0.3)e-23 (298 K) | Van Brunt dan Sauers (1986) | 76174.84 | sesuai nilai terukur |
+| k2 tinggi (S3, S4, batas atas Monte Carlo) | 4e-20 | tidak ada; sekitar 3e+03 kali nilai terukur | - | 22.85 | asumsi sensitivitas, tanpa sumber |
+
+Cek numerik: dengan ventilasi nol dan k2 = 0, SF₄ harus meluruh sebagai exp(-k1·n_H2O·t) setelah pelepasan selesai.
+
+| t (s) | SF4(t)/SF4(t_ref) model | exp(-k1 n dt) analitik | Selisih relatif |
+| --- | --- | --- | --- |
+| 901.82 | 0.80 | 0.80 | 1.56e-07 |
+| 1804.56 | 0.40 | 0.40 | 6.73e-08 |
+| 2697.26 | 0.20 | 0.20 | 8.49e-08 |
+| 3600.00 | 0.10 | 0.10 | 7.29e-08 |
+
+Status: **k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas)**.
+
+Artinya, di ruangan 30 °C dan RH 75 %, SF₄ terhidrolisis dalam hitungan detik (waktu paruh 4.6 s),
+sedangkan SOF₂ di fasa gas hampir tidak bereaksi (waktu paruh 21 jam). Jadi pada skenario dasar,
+HF di ruangan hampir seluruhnya berasal dari SF₄, dan SOF₂ tetap SOF₂ selama kejadian. Nilai k2 tinggi (4e-20 cm³/s) yang dipakai di S3, S4
+dan ujung atas Monte Carlo tidak punya sumber terukur. Nilai itu mewakili kemungkinan hidrolisis di permukaan lembap atau di aerosol, yang belum ada angkanya.
+Karena itu S3, S4 dan ekor atas Monte Carlo sebaiknya dibaca sebagai "kalau hidrolisis di permukaan cepat", bukan sebagai prediksi.
+Pembagian awal SF₄ dan SOF₂ (alpha_sf4 = 0,5, rentang 0,2-0,8 di Monte Carlo) juga asumsi, dan langsung menentukan besar HF.
+Konstanta k1 diukur pada 350 K dan k2 pada 298 K; ketergantungan suhu tidak dikoreksi.
+
+## 8. Yang belum bisa divalidasi
+
+Konsentrasi HF, SO₂, dan SOF₂ di ruangan adalah keluaran utama model ini, dan belum ada data terukur untuk membandingkannya.
+Pencarian literatur (Desember 2026) tidak menemukan deret waktu konsentrasi HF, SO₂, atau SOF₂ di ruangan setelah internal arc pada peralatan SF₆.
+Yang ada adalah bukti pendukung yang tidak sama dengan validasi:
+
+* **Analisis gas di bejana tertutup** (Yang dkk. 2021, breaker 40,5 kV, 30 L, sekitar 10 kA, lima kali pemutusan): SOF₂ sekitar 760-1250 ppm,
+  SO₂ di bawah 20 ppm, HF hampir tidak terdeteksi, dengan uap air ratusan sampai seribu ppm. Ini sejalan dengan SOF₂ yang bertahan dan k2 dasar yang kecil, tetapi tidak membuktikannya (sumber HF dan penyebab HF tidak terdeteksi tidak diteliti di makalah).
+  Datanya dari bejana, bukan ruangan, dan energi busurnya tidak dilaporkan, jadi tidak bisa dipakai untuk memeriksa G.
+* **Uji tracer dan kebocoran SF₆** (Sun dkk. 2024): V9 di atas.
+* **Evaluasi model well-mixed pada chamber penuh** (Arnold dkk. 2017, chamber sekitar 12 m³ dengan kipas pencampur, tiga pelarut organik): fractional bias rata-rata 0,02-0,13 dan
+  NMSE 0,01-0,03; 88-97 % pasangan data memenuhi semua kriteria ASTM D5157. Ini mendukung asumsi pencampuran sempurna untuk ruangan yang diaduk, bukan untuk ruangan sebesar 2860 m³ yang tidak diaduk.
+* **Box model di ruang industri** (Taylor dkk. 2004, ruang cat 161 m³): prediksi berada di dalam interval kepercayaan 95 % pengukuran area pada 14 dari 16 sampel,
+  tetapi konsentrasi di dekat pekerja lebih tinggi dari prediksi pada hampir semua sampel. Ini sejalan dengan alasan model ini memakai zona bawah (f_strat) dan bukan satu kotak.
+* **HF di uji pemadaman api dengan agen terfluorinasi** (Chamway dkk., 1996): HF turun setelah puncak karena terserap pada permukaan yang berembun.
+  Model ini tidak memasukkan serapan itu (k_wall_hf = 0), jadi HF di ruangan cenderung ditaksir lebih tinggi dari kenyataan. Laju serapannya tidak ada di sumber yang bisa dibaca.
+
+Data yang dibutuhkan untuk validasi sebenarnya: konsentrasi gas ruangan (ppm terhadap waktu) dari uji internal arc atau kejadian nyata, atau percobaan tracer dengan volume, debit,
+dan lokasi sensor yang terdokumentasi lengkap. Setelah data ada, kecocokan dinilai dengan `validation/metrics.py` memakai kriteria
+`room_data_acceptance` di `criteria.json`: r >= 0.9, kemiringan 0.75-1.25,
+NMSE <= 0.25, |FB| <= 0.25.
+
+Hal lain yang masih asumsi: probit (konsistensi dengan sumbernya diperiksa di notebook 01, bagian 3, bukan terhadap kejadian nyata), serta volume, massa SF₆, tekanan, dan geometri lubang
+untuk GIS 150 kV Kota Pekanbaru.

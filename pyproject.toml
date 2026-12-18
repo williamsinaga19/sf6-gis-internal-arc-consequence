@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sf6gis"
-version = "3.3.2"
+version = "3.4.0"
 description = "Model konsekuensi internal arc pada GIS SF6: source term, blowdown, hidrolisis, probit, Monte Carlo"
 readme = "README.md"
 requires-python = ">=3.9"

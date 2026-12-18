@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Jika memakai model ini, kutip sebagai berikut."
 title: "sf6gis: Model Konsekuensi Pelepasan Gas Beracun (HF, SO2, SOF2) Akibat Internal Arc pada GIS SF6 150 kV"
-version: 3.3.2
+version: 3.4.0
 date-released: 2026-12-18
 type: software
 authors:

@@ -1,7 +1,7 @@
 """Jalankan seluruh kasus validasi dan tulis hasilnya ke validation/results/ dan validation/VALIDATION_REPORT.md.
 
 Pemakaian (dari akar repositori):
-    python validation/run_all.py              # N Monte Carlo dari CONFIG (1000), sekitar 1,5 menit
+    python validation/run_all.py              # N Monte Carlo dari CONFIG (1000), sekitar 3 menit
     python validation/run_all.py --n-mc 200   # lebih cepat (laporan mencatat N yang dipakai)
 """
 from __future__ import annotations
@@ -47,7 +47,10 @@ def main(n_mc: int | None = None) -> pd.DataFrame:
     y_tbl, y_sum, baker, y_status = lit.case_yield_literature(config, criteria)
     room_sum, room_tbl, room_status = lit.case_room_verification(config, criteria)
     sun_tbl, sun_status = lit.case_sun2024(criteria)
-    lit_rows = lit.literature_rows(u_status, y_status, room_status, sun_status, u_tbl, y_sum, room_sum, sun_tbl, criteria)
+    sun_met = lit.sun_metrics(sun_tbl)
+    hyd_tbl, hyd_dtbl, hyd_status = lit.case_hydrolysis_parameters(config, criteria)
+    lit_rows = lit.literature_rows(u_status, y_status, room_status, sun_status, u_tbl, y_sum, room_sum, sun_tbl, criteria,
+                                   hyd_status=hyd_status, hyd_tbl=hyd_tbl, hyd_dtbl=hyd_dtbl)
     matrix = g.validation_matrix(e_status, k_status, i_status, s_status, energy, kp, sens, c_status, curves, curve_mat,
                                  extra_rows=lit_rows)
 
@@ -56,7 +59,8 @@ def main(n_mc: int | None = None) -> pd.DataFrame:
               "sensitivitas_pelepasan.csv": sens, "mc_u_arc_perbandingan.csv": mc_cmp,
               "mc_u_arc_perbandingan_gorenc.csv": mc_cmp_g, "literatur_u_arc.csv": u_tbl, "literatur_yield.csv": y_tbl,
               "literatur_yield_ringkas.csv": y_sum, "literatur_baker.csv": baker, "verifikasi_ruangan_ringkas.csv": room_sum,
-              "verifikasi_ruangan_peluruhan.csv": room_tbl, "sun2024_plausibilitas.csv": sun_tbl, "matriks_validasi.csv": matrix}
+              "verifikasi_ruangan_peluruhan.csv": room_tbl, "sun2024_plausibilitas.csv": sun_tbl, "sun2024_metrik.csv": sun_met,
+              "hidrolisis_konstanta.csv": hyd_tbl, "hidrolisis_peluruhan_numerik.csv": hyd_dtbl, "matriks_validasi.csv": matrix}
     for name, tab in tables.items():
         tab.to_csv(RESULTS / name, index=False)
 
@@ -70,7 +74,8 @@ def main(n_mc: int | None = None) -> pd.DataFrame:
                           curves, curve_mat, c_status,
                           lit={"u_tbl": u_tbl, "u_status": u_status, "y_tbl": y_tbl, "y_sum": y_sum, "baker": baker, "y_status": y_status,
                                "room_sum": room_sum, "room_tbl": room_tbl, "room_status": room_status, "sun_tbl": sun_tbl,
-                               "sun_status": sun_status}, mc_cmp_g=mc_cmp_g)
+                               "sun_status": sun_status, "sun_met": sun_met,
+                               "hyd_tbl": hyd_tbl, "hyd_dtbl": hyd_dtbl, "hyd_status": hyd_status}, mc_cmp_g=mc_cmp_g)
     (ROOT / "validation" / "VALIDATION_REPORT.md").write_text(report, encoding="utf-8")
     print(matrix[["Submodel", "Status"]].to_string(index=False))
     print(f"\nTersimpan: {RESULTS} dan validation/VALIDATION_REPORT.md")

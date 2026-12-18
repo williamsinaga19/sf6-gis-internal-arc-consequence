@@ -1,5 +1,5 @@
 {
-  "_catatan": "Kriteria penerimaan ditetapkan di berkas ini SEBELUM skrip validasi dijalankan, tetapi rasio energi (model/uji) sudah terlihat pada eksplorasi awal sebelum berkas ini dibuat. Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode (hanya ada perkiraan kasar dari gambar); curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai masing-masing dalam +/-15 % dari rata-ratanya berselisih paling banyak 30 %). Perubahan kriteria harus lewat commit tersendiri. Penambahan v3.3.0 (kasus V6-V9, literatur): kriteria u_arc_*, yield_*, baker_*, room_*, sun_* ditetapkan sebelum kode kasus V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q = 30 menit; sekitar 1000 ppm pada 40 menit) dan rentang yield Chu sudah dibaca sebelum kriteria ditulis; faktor 3 dan 10 adalah pilihan penulis (orde besaran), bukan turunan statistik.",
+  "_catatan": "Kriteria penerimaan ditulis di berkas ini sebelum skrip validasi dijalankan. Pengecualian yang perlu diketahui: (1) rasio energi model/uji sudah terlihat pada eksplorasi awal, sebelum berkas ini dibuat. (2) Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode; curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai yang masing-masing berada dalam 15 % dari rata-ratanya bisa berselisih sampai 30 %). (3) Kriteria u_arc_*, yield_*, baker_*, room_* dan sun_* (v3.3.0) ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q 30 menit, sekitar 1000 ppm pada menit ke-40) dan rentang yield Chu sudah dibaca lebih dulu; faktor 3 dan 10 adalah pilihan penulis, bukan hasil perhitungan statistik. (4) Kriteria hydrolysis_* (v3.4.0) ditulis sebelum kode V10 dijalankan, tetapi nilai k1 dan k2 di model sudah diketahui saat itu. room_data_acceptance mengikuti ASTM D5157 seperti dikutip Arnold dkk. (2017) dan belum dipakai pada data apa pun. Perubahan kriteria harus lewat commit tersendiri.",
   "arc_energy_ratio_factor": 2.0,
   "kp_consistency_rel_tol": 0.15,
   "insensitive_rel_change": 0.1,
@@ -19,5 +19,24 @@
     250.0,
     15.8
   ],
-  "sun_flow_m3_h": 500.0
+  "sun_flow_m3_h": 500.0,
+  "hydrolysis_k1_literature_cm3_s": [
+    1e-19,
+    2.6e-19
+  ],
+  "hydrolysis_k2_measured_cm3_s": [
+    9e-24,
+    1.5e-23
+  ],
+  "hydrolysis_decay_rtol": 0.001,
+  "room_data_acceptance": {
+    "r_min": 0.9,
+    "slope_range": [
+      0.75,
+      1.25
+    ],
+    "intercept_max_frac_of_mean": 0.25,
+    "nmse_max": 0.25,
+    "abs_fb_max": 0.25
+  }
 }
