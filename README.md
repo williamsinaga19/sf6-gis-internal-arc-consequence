@@ -15,12 +15,11 @@
 ---
 
 Model *first-principles* (termodinamika, kinetika hidrolisis, neraca massa dinamis, toksikologi *probit*) yang digabung dengan simulasi Monte Carlo
-untuk memperkirakan konsekuensi *internal arc* dan *burn-through* pada GIS SF₆ 150 kV di dalam ruangan. Bisa dijalankan di **Google Colab** hanya dengan
-`numpy`, `scipy`, `pandas`, dan `matplotlib`, tanpa data eksternal.
+untuk memperkirakan konsekuensi *internal arc* dan *burn-through* pada GIS SF₆ 150 kV di dalam ruangan.
 
 ![Skema skenario yang dimodelkan](docs/skenario.png)
 
-*Skema skenario: internal arc di kompartemen GIS, gas lepas lewat bursting disc ke zona bawah ruangan tertutup, dan HF serta SO₂ dihitung terhadap waktu di zona bawah.
+*Skema skenario:* internal arc di kompartemen GIS, gas lepas lewat bursting disc ke zona bawah ruangan tertutup, dan HF serta SO₂ dihitung terhadap waktu di zona bawah.
 
 > **Status model.** Persamaannya sudah diverifikasi (solusi analitik, neraca elemen, uji batas; 9 cek bawaan dan 71 tes `pytest` di `tests/`), dan konstanta *probit* cocok dengan sumbernya.
 > Konsentrasi gas di ruangan belum divalidasi terhadap pengukuran, karena data *internal arc* dengan pengukuran gas tidak ditemukan di literatur. Perbandingan sebagian dengan uji Gorenc dkk. (2018)
