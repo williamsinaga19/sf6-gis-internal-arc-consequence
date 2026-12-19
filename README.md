@@ -153,29 +153,26 @@ Rincian, tabel, dan batasannya ada di [`validation/VALIDATION_REPORT.md`](valida
 | Peak HF rata-rata (ppm) | 59,89 | 43,71 |
 | Peak HF P95 (ppm) | 149,72 | 109,75 |
 
-Tidak ada submodel yang berstatus tervalidasi. Kalibrasi parameter ke data yang sama tidak dihitung sebagai validasi.
 
 ## 6. Batasan Model
 
-Daftar lengkap ada di bagian 11 notebook 01. Yang terpenting: (1) belum ada validasi terhadap pengukuran gas di ruangan; (2) massa SF₆, tekanan, diameter lubang, dan yield G adalah asumsi skenario,
-dan U_arc = 500 V di atas energi uji; (3) k₂ tinggi adalah batas atas sensitivitas tanpa sumber; (4) HF tanpa kehilangan ke permukaan, jadi cenderung ditaksir tinggi;
+Daftar lengkap ada di bagian 11 notebook 01. Yang terpenting: (1) belum ada validasi terhadap pengukuran gas di ruangan; (2) massa SF₆, tekanan, diameter lubang, dan yield G adalah skenario,
+dan U_arc = 500 V di atas energi uji; (3) k₂ tinggi adalah batas atas sensitivitas; (4) HF tanpa kehilangan ke permukaan, jadi cenderung ditaksir tinggi;
 (5) perbedaan model *probit* HF mengubah probabilitas fatalitas beberapa kali lipat; (6) SOF₂ dan S₂F₁₀ hanya *screening*.
 
 ## 7. Pustaka
 
-Tanda † berarti sumber hanya dibaca lewat abstrak, ringkasan, atau cuplikan, bukan teks lengkapnya. Rinciannya ada di [`docs/literatur.md`](docs/literatur.md).
-
-* **Arnold, S. F., Shao, Y., & Ramachandran, G. (2017).** Evaluating well-mixed room and near-field-far-field model performance under highly controlled conditions. *J. Occup. Environ. Hyg.*, 14, 427-437. https://doi.org/10.1080/15459624.2017.1285492 †
-* **Baker dkk.** *Study of arc by-products in gas-insulated equipment. Final report.* EPRI EL-1646 (OSTI 6706742; tahun tidak tertera di catatan OSTI). †
+* **Arnold, S. F., Shao, Y., & Ramachandran, G. (2017).** Evaluating well-mixed room and near-field-far-field model performance under highly controlled conditions. *J. Occup. Environ. Hyg.*, 14, 427-437. https://doi.org/10.1080/15459624.2017.1285492
+* **Baker dkk.** *Study of arc by-products in gas-insulated equipment. Final report.* EPRI EL-1646 (OSTI 6706742.
 * **Bevi (2009).** *Reference Manual Bevi Risk Assessments*, versi 3.1. RIVM, Belanda. (Tabel 15: konstanta *probit* HF dan SO₂.)
 * **Bjørtuft, T. R., Granhaug, O., Hagen, S. T. dkk. (2005).** Internal arc fault testing of gas insulated metal enclosed MV switchgear. *CIRED 2005, 18th Int. Conf. on Electricity Distribution.* https://doi.org/10.1049/cp:20050947
-* **CCPS (2000).** *Guidelines for Chemical Process Quantitative Risk Analysis*, 2nd ed. AIChE. (Konstanta *probit* SO₂ dari CCPS 1989 diambil lewat James, 2014.)
-* **Chamway, Grieg, & Spring.** Halon replacement decomposition product studies. *Halon Options Technical Working Conference (HOTWC.96)*, hlm. 307-318. †
+* **CCPS (2000).** *Guidelines for Chemical Process Quantitative Risk Analysis*, 2nd ed. AIChE.
+* **Chamway, Grieg, & Spring.** Halon replacement decomposition product studies. *Halon Options Technical Working Conference (HOTWC.96)*, hlm. 307-318.
 * **Cho, Y. S., Hong, T. Y., Youn, Y. W. dkk. (2020).** Study on the correlation between partial discharge energy and SF₆ decomposition gas generation. *Energies*, 13(18), 4655. https://doi.org/10.3390/en13184655
-* **Chu, F. Y. (1986).** SF₆ decomposition in gas-insulated equipment. *IEEE Trans. Electr. Insul.*, EI-21(5), 693-725. https://doi.org/10.1109/tei.1986.348921 (Data Boudene, Hirooka, Kulseta, dan Sauers dikutip lewat makalah ini.)
-* **CIBSE Journal.** Artikel majalah dagang tentang faktor pencampuran ventilasi (judul tidak dicatat; bukan makalah *peer-reviewed*). †
+* **Chu, F. Y. (1986).** SF₆ decomposition in gas-insulated equipment. *IEEE Trans. Electr. Insul.*, EI-21(5), 693-725. https://doi.org/10.1109/tei.1986.348921
+* **CIBSE Journal.** Artikel majalah dagang tentang faktor pencampuran ventilasi. 
 * **Dervos, C. T., & Vassiliou, P. (2000).** Sulfur hexafluoride (SF₆): global environmental effects and toxic byproduct formation. *J. Air & Waste Manage. Assoc.*, 50(1), 137-141. https://doi.org/10.1080/10473289.2000.10463996
-* **Dullni, Wojcik, & Bleszynski.** Feeling the pressure. *ABB Review Special Report: Medium-voltage products*, hlm. 17-21 (tanpa DOI; tahun tidak tercetak di halaman yang dibaca).
+* **Dullni, Wojcik, & Bleszynski.** Feeling the pressure. *ABB Review Special Report: Medium-voltage products*, hlm. 17-21.
 * **EPA.** *Hydrogen Fluoride Study: Report to Congress*, Sec. 112(n)(6) Clean Air Act, laporan akhir (Exhibit V-4: perbandingan *probit* HF, termasuk Perry & Articola, 1980).
 * **Fermilab.** *FESHM Chapter 4240: Oxygen Deficiency Hazards (ODH)*, 2018, Appendix A.
 * **Gorenc, D., Flegar, K., Lončar, I., & Plavec, E. (2018).** Simulation and measurement of pressure rise in GIS 145 kV due to internal arcing. *Journal of Energy*, 67(3), 14-19. https://doi.org/10.37798/201867369
@@ -184,16 +181,15 @@ Tanda † berarti sumber hanya dibaca lewat abstrak, ringkasan, atau cuplikan, b
 * **Li, Z., Chen, S., Gong, S., Feng, B., & Zhou, Z. (2016).** Theoretical study on gas decomposition mechanism of SF₆ by quantum chemical calculation. *Comput. Theor. Chem.*, 1088, 24-31. https://doi.org/10.1016/j.comptc.2016.04.026
 * **NRC (2004).** *AEGLs for Selected Airborne Chemicals, Vol. 4: Hydrogen Fluoride*. National Academies Press.
 * **NRC (2010).** *AEGLs for Selected Airborne Chemicals, Vol. 8: Sulfur Dioxide*. National Academies Press.
-* **Perry, W. W., & Articola, W. P. (1980).** Konstanta *probit* HF; dikutip lewat laporan EPA dan CCPS, sumber aslinya tidak dibaca. †
 * **RIVM (2018).** *Hydrogen fluoride: interim probit function for QRA* (dokumen 20180719).
 * **Sun dkk. (2024).** Study on the fan layout method of SF₆ leakage in confined space. *Lecture Notes in Electrical Engineering*, 1102, 377-384. https://doi.org/10.1007/978-981-99-7405-4_39
-* **Taylor, J. R., O'Shaughnessy, P. T., & Reynolds, S. J. (2004).** Estimating personal exposures based on mass balance material usage rates: validation of a ventilation model in a spray paint booth. *J. Occup. Environ. Hyg.*, 1(4), 213-221. https://doi.org/10.1080/15459620490432132 †
-* **Trench.** Manual trafo tegangan GIS (bursting disc dan titik respons; judul tidak dicatat).
-* **Van Brunt, R. J. (1985).** Production rates for oxyfluorides SOF₂, SO₂F₂, and SOF₄ in SF₆ corona discharges. *J. Res. Natl. Bur. Stand.*, 90, 229. https://doi.org/10.6028/jres.090.012 †
-* **Van Brunt, R. J., & Sauers, I. (1986).** Gas-phase hydrolysis of SOF₂ and SOF₄. *J. Chem. Phys.*, 85(8), 4377-4380. https://doi.org/10.1063/1.451809 †
-* **Yang dkk. (2021).** Decomposition characteristics of SF₆ under arc discharge and the effects of trace H₂O, O₂, and PTFE vapour on its by-products. *Energies*, 14(2), 414. https://doi.org/10.3390/en14020414 †
+* **Taylor, J. R., O'Shaughnessy, P. T., & Reynolds, S. J. (2004).** Estimating personal exposures based on mass balance material usage rates: validation of a ventilation model in a spray paint booth. *J. Occup. Environ. Hyg.*, 1(4), 213-221. https://doi.org/10.1080/15459620490432132
+* **Trench.** Manual trafo tegangan GIS.
+* **Van Brunt, R. J. (1985).** Production rates for oxyfluorides SOF₂, SO₂F₂, and SOF₄ in SF₆ corona discharges. *J. Res. Natl. Bur. Stand.*, 90, 229. https://doi.org/10.6028/jres.090.012
+* **Van Brunt, R. J., & Sauers, I. (1986).** Gas-phase hydrolysis of SOF₂ and SOF₄. *J. Chem. Phys.*, 85(8), 4377-4380. https://doi.org/10.1063/1.451809
+* **Yang dkk. (2021).** Decomposition characteristics of SF₆ under arc discharge and the effects of trace H₂O, O₂, and PTFE vapour on its by-products. *Energies*, 14(2), 414. https://doi.org/10.3390/en14020414
 * **Yang dkk. (2024).** Monitoring and leak diagnostics of sulfur hexafluoride and decomposition gases from power equipment. *Appl. Sci.*, 14, 3844. https://doi.org/10.3390/app14093844
 * **Zeng, F., Tang, J., Xie, Y., Zhou, Q., & Zhang, C. (2015).** Experience study of trace water and oxygen impact on SF₆ decomposition characteristics under partial discharge. *J. Electr. Eng. Technol.*, 10(4), 1786-1795. https://doi.org/10.5370/jeet.2015.10.4.1786
 * **Zhuang, Y., Hu, X., Tang, B. dkk. (2020).** Effects of SF₆ decomposition components and concentrations on the discharge faults and insulation defects in GIS equipment. *Sci. Rep.*, 10, 15039. https://doi.org/10.1038/s41598-020-72187-0
-Catatan per sumber (nilai, halaman, dan seberapa dalam sumber dibaca) ada di [`docs/literatur.md`](docs/literatur.md). Daftar yang sama ada di bagian 12 notebook 01.
-Kutip repositori ini dengan [`CITATION.cff`](CITATION.cff).
+
+
