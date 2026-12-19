@@ -8,7 +8,7 @@
 | `02_verifikasi_validasi` | Pemeriksaan model: verifikasi numerik, perbandingan dengan data uji dan literatur (sekitar 2-3 menit) | [![Open In Colab: verifikasi dan validasi](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/02_verifikasi_validasi.ipynb) |
 
 * **Penulis:** William Ishak Sinaga (NPM: 2506564323)
-* **Program Studi:**S2 Teknik Kimia, Manajemen Keselamatan Proses, Universitas Indonesia
+* **Program Studi:** S2 Teknik Kimia, Manajemen Keselamatan Proses, Universitas Indonesia
 * **Mata Kuliah:** Analisis Data Keselamatan Proses (Tugas Akhir / UAS)
 * **Versi:** 3.4.0 (lihat [CHANGELOG](CHANGELOG.md))
 
