@@ -73,7 +73,7 @@ Penambahan data validasi. **Model konsekuensi tidak berubah** (hasil skenario da
 - Pembacaan kp tersirat dari rumus ruang tertutup pada uji 1-2 berselisih 9-13 % dari kp makalah; kurva makalah dengan kp 0,9 pada uji 1 berhenti di sekitar 0,34 MPa, sedangkan rumus sederhana memberi 0,38 MPa.
   Jadi rumus (κ−1)·kp·E/V hanya aproksimasi model makalah, bukan reproduksinya.
 
-## [3.1.0] - 2026-12-18
+## [3.1.0] - 2026-12-16
 
 Perubahan struktur repositori. **Hasil model utama identik dengan v3.0** (diuji oleh `tests/test_regression_v1.py`).
 
