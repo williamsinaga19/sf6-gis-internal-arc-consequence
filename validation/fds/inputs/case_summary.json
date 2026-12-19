@@ -1,0 +1,26 @@
+{
+ "v_room_m3": 2860.32,
+ "lx_m": 25.0,
+ "ly_m": 22.0,
+ "hz_m": 5.200581818181819,
+ "ijk": [
+  50,
+  45,
+  20
+ ],
+ "dx_dy_dz_m": [
+  0.5,
+  0.4888888888888889,
+  0.26002909090909093
+ ],
+ "f_strat_model": 0.25,
+ "lapisan_zona_bawah_model": 5,
+ "m_sf6_dilepas_kg": 48.59938620049633,
+ "y_sf6_tank": 0.9910884745762711,
+ "mdot_awal_kg_s": 3.5113520528762883,
+ "t_end_s": 3600.0,
+ "ach_normal": 1.0,
+ "ach_emergency": 6.0,
+ "t_exhaust_on_s": 120.0,
+ "fds_versi_target": "6.9.1"
+}

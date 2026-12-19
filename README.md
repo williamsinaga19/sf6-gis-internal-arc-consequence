@@ -1,7 +1,11 @@
 # Pemodelan Konsekuensi Pelepasan Gas Beracun (HF, SO₂, SOF₂) dan Risiko Asfiksia Akibat *Internal Arc* pada GIS SF₆ 150 kV
 
-[![Open In Colab: model utama](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/01_model_utama.ipynb)
-[![Open In Colab: verifikasi dan validasi](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/02_verifikasi_validasi.ipynb)
+**Jalankan di Google Colab** (klik badge, lalu *Runtime → Run all*):
+
+| Notebook | Isi | Buka |
+| --- | --- | --- |
+| `01_model_utama` | Model utama: skenario, Monte Carlo, hasil risiko HF dan SO₂ (sekitar 1-3 menit) | [![Open In Colab: model utama](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/01_model_utama.ipynb) |
+| `02_verifikasi_validasi` | Pemeriksaan model: verifikasi numerik, perbandingan dengan data uji dan literatur (sekitar 2-3 menit) | [![Open In Colab: verifikasi dan validasi](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/02_verifikasi_validasi.ipynb) |
 
 * **Penulis:** William Ishak Sinaga (NPM: 2506564323)
 * **Program Studi:** Magister Teknik Kimia, Konsentrasi Manajemen Keselamatan Proses, Universitas Indonesia
@@ -13,6 +17,12 @@
 Model *first-principles* (termodinamika, kinetika hidrolisis, neraca massa dinamis, toksikologi *probit*) yang digabung dengan simulasi Monte Carlo
 untuk memperkirakan konsekuensi *internal arc* dan *burn-through* pada GIS SF₆ 150 kV di dalam ruangan. Bisa dijalankan di **Google Colab** hanya dengan
 `numpy`, `scipy`, `pandas`, dan `matplotlib`, tanpa data eksternal.
+
+![Skema skenario yang dimodelkan](docs/skenario.png)
+
+*Skema skenario: internal arc di kompartemen GIS, gas lepas lewat bursting disc ke zona bawah ruangan tertutup, dan HF serta SO₂ dihitung terhadap waktu di zona bawah.
+Gambar dibuat oleh `docs/make_skenario.py` dari nilai di `config.py`. Tidak berskala, dan semua nilainya input tipikal dari literatur, bukan data lokasi tertentu.
+Tinggi zona bawah (25 % volume) adalah asumsi, dan posisi atau tinggi pelepasan di kompartemen tidak dimodelkan: semua gas dianggap masuk ke zona bawah, tempat orang berada.*
 
 > **Status model.** Persamaannya sudah diverifikasi (solusi analitik, neraca elemen, uji batas; 9 cek bawaan dan 71 tes `pytest` di `tests/`), dan konstanta *probit* cocok dengan sumbernya.
 > Konsentrasi gas di ruangan belum divalidasi terhadap pengukuran, karena data *internal arc* dengan pengukuran gas tidak ditemukan di literatur. Perbandingan sebagian dengan uji Gorenc dkk. (2018)
@@ -44,7 +54,8 @@ Input skenario ada di `src/sf6gis/config.py` (`DEFAULT_CONFIG`, dengan komentar 
 | `notebooks/02_verifikasi_validasi.ipynb` | verifikasi, perbandingan dengan data uji Gorenc dkk. (2018), dan pemeriksaan terhadap literatur |
 | `notebooks/legacy/` | notebook mandiri v3.0 yang tidak diubah (cadangan kalau `git clone` tidak bisa dipakai) |
 | `tests/` | `pytest`: verifikasi numerik, regresi terhadap v1 dan v3, Monte Carlo, kasus validasi, struktur notebook |
-| `validation/` | `data/` (CSV dengan kolom sumber dan halaman), `criteria.json`, `metrics.py`, `cases/`, `run_all.py`, `results/`, `VALIDATION_REPORT.md` |
+| `validation/` | `data/` (CSV dengan kolom sumber dan halaman), `criteria.json`, `metrics.py`, `cases/`, `run_all.py`, `results/`, `VALIDATION_REPORT.md`, `fds/` (input dan skrip benchmark FDS), `data/fds/` (keluaran FDS yang dipakai V11) |
+| `docs/skenario.png` | skema skenario yang dimodelkan (dibuat oleh `docs/make_skenario.py`) |
 | `docs/literatur.md` | catatan per sumber (nilai, halaman, dan seberapa dalam sumber dibaca) |
 | `results/` | hasil acuan v3.4.0 (CSV ringkas dan gambar) |
 
@@ -56,7 +67,7 @@ Input skenario ada di `src/sf6gis/config.py` (`DEFAULT_CONFIG`, dengan komentar 
 3. ***Screening*** SOF₂ dan S₂F₁₀, serta jumlah produk dekomposisi terhadap kriteria IEEE C37.122.3-2024.
 4. **v3.1-3.2:** struktur paket, tes otomatis, kasus validasi Gorenc dkk., dan kurva tekanan Fig. 7 yang didigitalisasi. Hasil model utama tidak berubah.
 5. **v3.3:** dasar literatur untuk input tipikal (rentang U_arc switchgear MV, yield SOF₂, verifikasi model ruangan, perbandingan dengan Sun dkk. 2024). Hasil model utama tidak berubah.
-6. **v3.4:** pemeriksaan konstanta hidrolisis (V10), metrik untuk data ruangan di masa depan (`validation/metrics.py`), pencarian literatur untuk data konsentrasi ruangan, dan seluruh teks ditulis ulang. Hasil model utama tidak berubah.
+6. **v3.4:** pemeriksaan konstanta hidrolisis (V10), metrik untuk data ruangan di masa depan (`validation/metrics.py`), pencarian literatur untuk data konsentrasi ruangan, perbandingan model ruangan dengan CFD (V11, FDS), dan seluruh teks ditulis ulang. Hasil model utama tidak berubah.
 
 ## 4. Hasil Utama (tidak berubah sejak v3.0)
 
@@ -115,6 +126,7 @@ Rincian, tabel, dan batasannya ada di [`validation/VALIDATION_REPORT.md`](valida
 | Model ruangan vs solusi analitik | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | Verifikasi numerik OK (bukan validasi) |
 | Model ruangan vs Sun dkk. 2024 | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi |
 | Konstanta hidrolisis k1, k2 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas) |
+| Model ruangan vs FDS (gas pasif SF6) | puncak zona bawah model/FDS 1.05 dan 1.01; FB -0.71 dan +1.12; NMSE 0.65 dan 2.06; eps setara 2.90 dan 0.14 | Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model, bukan validasi |
 | Konsentrasi HF/SO2/SOF2 di ruangan | - | Belum divalidasi |
 
 * **Energi busur dan U_arc:** dengan U = 500 V, energi model 2,5-5,1 kali energi uji pada arus dan durasi yang sama, sedangkan tegangan efektif uji 99-199 V (sumber uji sekitar 600 V). Status GAGAL karena di atas faktor 2.
@@ -125,6 +137,8 @@ Rincian, tabel, dan batasannya ada di [`validation/VALIDATION_REPORT.md`](valida
   k₂ tinggi yang dipakai di S3, S4, dan ekor atas Monte Carlo tidak punya sumber. Pembagian awal SF₄ dan SOF₂ (`alpha_sf4` = 0,5) juga asumsi.
 * **Model ruangan:** ODE cocok dengan solusi *well-mixed* (verifikasi numerik). Terhadap Sun dkk. (2024), hasilnya masuk akal hanya bila volume ruang 250 m³ (makalah itu juga menyebut 15,8 m³). Ini cek orde besar, bukan validasi.
   Pencarian literatur tidak menemukan deret waktu HF, SO₂, atau SOF₂ terukur di ruangan setelah *internal arc* SF₆. Bukti pendukung yang ada (Yang dkk. 2021 di bejana tertutup, validasi model *well-mixed* oleh Arnold dkk. 2017 dan Taylor dkk. 2004) tidak langsung dan dibahas di laporan validasi.
+* **Model ruangan vs FDS (V11):** pada simulasi CFD gas pasif SF₆ di ruangan yang sama, puncak zona bawah cocok (selisih 5 % dan 1 %), tetapi laju pembersihannya tidak: FB −0,71 dengan exhaust dekat lantai dan +1,12 dengan exhaust di langit-langit. Faktor efektivitas ventilasi yang cocok dengan FDS berbeda sekitar 20 kali (≈ 2,9 dan ≈ 0,14).
+  Dua posisi exhaust itu dipilih sebagai dua kasus ekstrem, bukan data ruangan tertentu. Ini perbandingan antar-model pada dua konfigurasi hipotetis, bukan validasi; model tidak diubah. Artinya konsentrasi ruangan sebaiknya dibaca bersama asumsi ventilasinya.
 * **Pengaruh pilihan U_arc:** dengan U_arc segitiga (250, 350, 500) V, probabilitas Peak HF ≥ 30 ppm turun dari 72,5 % menjadi 56,8 %,
   dan probabilitas fatalitas ≥ 1 % (turunan AEGL n=2) dari 7,6 % menjadi 3,4 %. U_arc termasuk asumsi paling berpengaruh dan harus disebut di setiap hasil.
 * **Kurva tekanan Fig. 7 (didigitalisasi, `validation/tools/digitize_fig7.py`):** puncaknya cocok dengan ΔP Tabel IV dalam 0.029 MPa. Pada uji dengan *disc* tertutup, tekanan masih naik
@@ -153,5 +167,37 @@ dan U_arc = 500 V di atas energi uji; (3) k₂ tinggi adalah batas atas sensitiv
 
 ## 7. Pustaka
 
-Catatan per sumber (nilai, halaman, dan seberapa dalam sumber dibaca) ada di [`docs/literatur.md`](docs/literatur.md). Daftar pustaka lengkap ada di bagian 12 notebook 01.
+Tanda † berarti sumber hanya dibaca lewat abstrak, ringkasan, atau cuplikan, bukan teks lengkapnya. Rinciannya ada di [`docs/literatur.md`](docs/literatur.md).
+
+* **Arnold, S. F., Shao, Y., & Ramachandran, G. (2017).** Evaluating well-mixed room and near-field-far-field model performance under highly controlled conditions. *J. Occup. Environ. Hyg.*, 14, 427-437. https://doi.org/10.1080/15459624.2017.1285492 †
+* **Baker dkk.** *Study of arc by-products in gas-insulated equipment. Final report.* EPRI EL-1646 (OSTI 6706742; tahun tidak tertera di catatan OSTI). †
+* **Bevi (2009).** *Reference Manual Bevi Risk Assessments*, versi 3.1. RIVM, Belanda. (Tabel 15: konstanta *probit* HF dan SO₂.)
+* **Bjørtuft, T. R., Granhaug, O., Hagen, S. T. dkk. (2005).** Internal arc fault testing of gas insulated metal enclosed MV switchgear. *CIRED 2005, 18th Int. Conf. on Electricity Distribution.* https://doi.org/10.1049/cp:20050947
+* **CCPS (2000).** *Guidelines for Chemical Process Quantitative Risk Analysis*, 2nd ed. AIChE. (Konstanta *probit* SO₂ dari CCPS 1989 diambil lewat James, 2014.)
+* **Chamway, Grieg, & Spring.** Halon replacement decomposition product studies. *Halon Options Technical Working Conference (HOTWC.96)*, hlm. 307-318. †
+* **Cho, Y. S., Hong, T. Y., Youn, Y. W. dkk. (2020).** Study on the correlation between partial discharge energy and SF₆ decomposition gas generation. *Energies*, 13(18), 4655. https://doi.org/10.3390/en13184655
+* **Chu, F. Y. (1986).** SF₆ decomposition in gas-insulated equipment. *IEEE Trans. Electr. Insul.*, EI-21(5), 693-725. https://doi.org/10.1109/tei.1986.348921 (Data Boudene, Hirooka, Kulseta, dan Sauers dikutip lewat makalah ini.)
+* **CIBSE Journal.** Artikel majalah dagang tentang faktor pencampuran ventilasi (judul tidak dicatat; bukan makalah *peer-reviewed*). †
+* **Dervos, C. T., & Vassiliou, P. (2000).** Sulfur hexafluoride (SF₆): global environmental effects and toxic byproduct formation. *J. Air & Waste Manage. Assoc.*, 50(1), 137-141. https://doi.org/10.1080/10473289.2000.10463996
+* **Dullni, Wojcik, & Bleszynski.** Feeling the pressure. *ABB Review Special Report: Medium-voltage products*, hlm. 17-21 (tanpa DOI; tahun tidak tercetak di halaman yang dibaca).
+* **EPA.** *Hydrogen Fluoride Study: Report to Congress*, Sec. 112(n)(6) Clean Air Act, laporan akhir (Exhibit V-4: perbandingan *probit* HF, termasuk Perry & Articola, 1980).
+* **Fermilab.** *FESHM Chapter 4240: Oxygen Deficiency Hazards (ODH)*, 2018, Appendix A.
+* **Gorenc, D., Flegar, K., Lončar, I., & Plavec, E. (2018).** Simulation and measurement of pressure rise in GIS 145 kV due to internal arcing. *Journal of Energy*, 67(3), 14-19. https://doi.org/10.37798/201867369
+* **IEEE Std C37.122.3-2024.** *IEEE Guide for Sulfur Hexafluoride (SF₆) Gas Handling for High-Voltage (over 1000 Vac) Equipment*.
+* **James, M. (2014).** Simplified methods of using probit analysis in consequence analysis. *Process Safety Progress*, 34(1), 58-63. https://doi.org/10.1002/prs.11686
+* **Li, Z., Chen, S., Gong, S., Feng, B., & Zhou, Z. (2016).** Theoretical study on gas decomposition mechanism of SF₆ by quantum chemical calculation. *Comput. Theor. Chem.*, 1088, 24-31. https://doi.org/10.1016/j.comptc.2016.04.026
+* **NRC (2004).** *AEGLs for Selected Airborne Chemicals, Vol. 4: Hydrogen Fluoride*. National Academies Press.
+* **NRC (2010).** *AEGLs for Selected Airborne Chemicals, Vol. 8: Sulfur Dioxide*. National Academies Press.
+* **Perry, W. W., & Articola, W. P. (1980).** Konstanta *probit* HF; dikutip lewat laporan EPA dan CCPS, sumber aslinya tidak dibaca. †
+* **RIVM (2018).** *Hydrogen fluoride: interim probit function for QRA* (dokumen 20180719).
+* **Sun dkk. (2024).** Study on the fan layout method of SF₆ leakage in confined space. *Lecture Notes in Electrical Engineering*, 1102, 377-384. https://doi.org/10.1007/978-981-99-7405-4_39
+* **Taylor, J. R., O'Shaughnessy, P. T., & Reynolds, S. J. (2004).** Estimating personal exposures based on mass balance material usage rates: validation of a ventilation model in a spray paint booth. *J. Occup. Environ. Hyg.*, 1(4), 213-221. https://doi.org/10.1080/15459620490432132 †
+* **Trench.** Manual trafo tegangan GIS (bursting disc dan titik respons; judul tidak dicatat).
+* **Van Brunt, R. J. (1985).** Production rates for oxyfluorides SOF₂, SO₂F₂, and SOF₄ in SF₆ corona discharges. *J. Res. Natl. Bur. Stand.*, 90, 229. https://doi.org/10.6028/jres.090.012 †
+* **Van Brunt, R. J., & Sauers, I. (1986).** Gas-phase hydrolysis of SOF₂ and SOF₄. *J. Chem. Phys.*, 85(8), 4377-4380. https://doi.org/10.1063/1.451809 †
+* **Yang dkk. (2021).** Decomposition characteristics of SF₆ under arc discharge and the effects of trace H₂O, O₂, and PTFE vapour on its by-products. *Energies*, 14(2), 414. https://doi.org/10.3390/en14020414 †
+* **Yang dkk. (2024).** Monitoring and leak diagnostics of sulfur hexafluoride and decomposition gases from power equipment. *Appl. Sci.*, 14, 3844. https://doi.org/10.3390/app14093844
+* **Zeng, F., Tang, J., Xie, Y., Zhou, Q., & Zhang, C. (2015).** Experience study of trace water and oxygen impact on SF₆ decomposition characteristics under partial discharge. *J. Electr. Eng. Technol.*, 10(4), 1786-1795. https://doi.org/10.5370/jeet.2015.10.4.1786
+* **Zhuang, Y., Hu, X., Tang, B. dkk. (2020).** Effects of SF₆ decomposition components and concentrations on the discharge faults and insulation defects in GIS equipment. *Sci. Rep.*, 10, 15039. https://doi.org/10.1038/s41598-020-72187-0
+Catatan per sumber (nilai, halaman, dan seberapa dalam sumber dibaca) ada di [`docs/literatur.md`](docs/literatur.md). Daftar yang sama ada di bagian 12 notebook 01.
 Kutip repositori ini dengan [`CITATION.cff`](CITATION.cff).

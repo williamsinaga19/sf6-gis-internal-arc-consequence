@@ -24,6 +24,53 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def _fds_block(lit: dict, criteria: dict) -> str:
+    t, acc = lit["fds_tbl"], criteria["room_data_acceptance"]
+    lo, hi = t.iloc[0], t.iloc[1]
+    cols = ["Kasus", "Puncak zona bawah FDS (ppm)", "Puncak zona bawah model (ppm)", "Zona bawah di 600 s, FDS (ppm)",
+            "Zona bawah di 600 s, model (ppm)", "Zona bawah di 3600 s, FDS (ppm)", "Zona bawah di 3600 s, model (ppm)",
+            "Waktu < 1000 ppm, FDS (s)", "Waktu < 1000 ppm, model (s)"]
+    met = ["Kasus", "FB", "NMSE", "FAC2", "r", "Jumlah titik", "Lolos FB dan NMSE"]
+    eps = ["Kasus", "eps terbaik (NMSE)", "eps rentang (NMSE <= 2x terbaik)", "NMSE di eps terbaik"]
+    return f"""### V11 Model ruangan dibandingkan dengan FDS (gas pasif SF₆)
+
+Perbandingan antar-model, bukan validasi. FDS 6.11.1 (CFD) menghitung SF₆ sebagai gas pasif di ruangan yang sama (volume {2860.32:g} m³, 50 x 45 x 20 sel)
+dengan laju lepas SF₆ dari ODE tangki yang sama dan ventilasi seimbang yang sama (0,79 m³/s lalu 4,77 m³/s setelah 120 s). Kimia SF₄, SOF₂, HF dan SO₂ tidak dihitung di FDS,
+jadi yang diperiksa hanya pencampuran dan ventilasi. Hanya posisi exhaust yang berbeda: dekat lantai (`low`) dan di langit-langit (`high`).
+Dua posisi itu dipilih sebagai dua kasus ekstrem, bukan data ruangan tertentu. Keluaran FDS ada di `validation/data/fds/`; input dan skripnya di `validation/fds/`.
+Model dibandingkan pada zona bawah (f_strat = 0,25, sama dengan lima lapisan terbawah FDS dari dua puluh). Tiap run FDS hanya satu kali, tanpa uji kepekaan grid.
+
+{md_table(t[cols].round(1))}
+
+Metrik (pada titik waktu ketika FDS di atas 1 % puncaknya; FB positif berarti model lebih rendah dari FDS, negatif berarti lebih tinggi):
+
+{md_table(t[met].round(2))}
+
+Kriteria: |FB| <= {acc['abs_fb_max']:g} dan NMSE <= {acc['nmse_max']:g} (`room_data_acceptance`, tidak diubah). Kedua kasus tidak lolos.
+
+Status: **{lit['fds_status']}**.
+
+Yang terlihat:
+
+* **Puncak zona bawah cocok** (rasio model/FDS {lo['Rasio puncak model/FDS']:.2f} dan {hi['Rasio puncak model/FDS']:.2f}). Itu wajar: puncak ditentukan oleh massa yang dilepas dan tinggi zona, belum oleh ventilasi.
+* **Laju pembersihan tidak cocok, dan arahnya berlawanan.** Dengan exhaust dekat lantai FDS membersihkan zona bawah jauh lebih cepat daripada model (di bawah 1000 ppm pada {lo['Waktu < 1000 ppm, FDS (s)']:.0f} s di FDS dan {lo['Waktu < 1000 ppm, model (s)']:.0f} s di model).
+  Dengan exhaust di langit-langit, zona bawah di FDS hampir tidak terbersihkan ({hi['Zona bawah di 3600 s, FDS (ppm)']:.0f} ppm di 3600 s, model {hi['Zona bawah di 3600 s, model (ppm)']:.0f} ppm).
+* Model memakai satu ACH untuk seluruh ruangan, sehingga hanya sebagian aliran exhaust yang efektif menguras zona bawah. Itu tidak bergantung pada letak exhaust, sedangkan pada FDS sangat bergantung.
+  Bila ACH dikalikan faktor efektivitas ε dan dicari ε yang meminimalkan NMSE zona bawah, hasilnya ε ≈ {lo['eps terbaik (NMSE)']:.1f} untuk exhaust dekat lantai dan ε ≈ {hi['eps terbaik (NMSE)']:.2f} untuk exhaust di langit-langit (selisih sekitar {lo['eps terbaik (NMSE)'] / hi['eps terbaik (NMSE)']:.0f} kali):
+
+{md_table(t[eps].round(3))}
+
+  ε di sini adalah **kalibrasi ke FDS pada dua konfigurasi hipotetis**, hanya untuk menunjukkan besarnya ketergantungan pada letak exhaust. Nilainya tidak dipakai di model.
+  Model dasar, skenario S1-S4 dan Monte Carlo tidak diubah.
+* **Titik 1,6 m (tinggi orang).** Titik ini di atas zona bawah (1,3 m), deret FDS-nya berisik, dan rasio dosisnya ({lo['Rasio dosis model/FDS di 1,6 m']:.0f} untuk `low` dan {hi['Rasio dosis model/FDS di 1,6 m']:.2f} untuk `high`)
+  sangat bergantung pada konfigurasi. Angka itu tidak dipakai sebagai kesimpulan.
+
+Batasan: konsentrasi di ruangan hanya dibandingkan dengan FDS pada dua konfigurasi hipotetis, belum dengan pengukuran. FDS sendiri belum divalidasi untuk ruangan ini, hanya satu grid, satu run per kasus.
+Kesimpulan yang bisa ditarik: laju pembersihan konsentrasi ruangan di model peka terhadap letak exhaust dan tidak dapat diandalkan sebagai angka tunggal.
+
+"""
+
+
 def build_report(meta: dict, matrix: pd.DataFrame, energy: pd.DataFrame, energy_status: str, kp: pd.DataFrame, kp_status: str,
                  inv: pd.DataFrame, inv_status: str, sens: pd.DataFrame, sens_status: str, mc_cmp: pd.DataFrame,
                  criteria: dict, curves: pd.DataFrame | None = None, curve_mat: pd.DataFrame | None = None,
@@ -39,11 +86,12 @@ def build_report(meta: dict, matrix: pd.DataFrame, energy: pd.DataFrame, energy_
                            f"(modus 200 V adalah asumsi):\n\n{md_table(mc_cmp_g)}\n")
     lit_section = ""
     if lit is not None:
+        fds_block = _fds_block(lit, criteria) if "fds_tbl" in lit else ""
         h = lit["hyd_tbl"]
         sun_met = lit["sun_met"]
         m250 = sun_met.iloc[0]
         acc = criteria["room_data_acceptance"]
-        lit_section = f"""## 7. Bukti dari literatur (V6 sampai V10)
+        lit_section = f"""## 7. Bukti dari literatur dan perbandingan dengan CFD (V6 sampai V11)
 
 Masukan memakai nilai tipikal dari literatur, bukan data lokasi. Kriteria ada di `validation/criteria.json` dan ditulis sebelum kasusnya dijalankan.
 
@@ -111,7 +159,7 @@ Karena itu S3, S4 dan ekor atas Monte Carlo sebaiknya dibaca sebagai "kalau hidr
 Pembagian awal SF₄ dan SOF₂ (alpha_sf4 = 0,5, rentang 0,2-0,8 di Monte Carlo) juga asumsi, dan langsung menentukan besar HF.
 Konstanta k1 diukur pada 350 K dan k2 pada 298 K; ketergantungan suhu tidak dikoreksi.
 
-"""
+{fds_block}"""
     curve_section = ""
     if curves is not None and curve_mat is not None:
         cd = curves[["Uji", "Elektroda", "P awal (MPa abs)", "dP puncak digitalisasi (MPa)", "dP Tabel IV (MPa)", "Selisih (MPa)",
@@ -218,6 +266,7 @@ dan rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
 {lit_section}## 8. Yang belum bisa divalidasi
 
 Konsentrasi HF, SO₂, dan SOF₂ di ruangan adalah keluaran utama model ini, dan belum ada data terukur untuk membandingkannya.
+Perbandingan dengan FDS (V11) memeriksa pencampuran dan ventilasi pada dua konfigurasi exhaust hipotetis. Itu bukan pengukuran dan tidak menyentuh kimia. Hasilnya menunjukkan bahwa laju pembersihan ruangan bergantung pada letak exhaust (selisih ε sekitar 20 kali), dan ini tidak bisa diperiksa tanpa data ruangan nyata.
 Pencarian literatur (Desember 2026) tidak menemukan deret waktu konsentrasi HF, SO₂, atau SOF₂ di ruangan setelah internal arc pada peralatan SF₆.
 Yang ada adalah bukti pendukung yang tidak sama dengan validasi:
 

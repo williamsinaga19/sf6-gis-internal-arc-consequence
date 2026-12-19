@@ -13,10 +13,16 @@ Validasi diperluas dan seluruh teks ditulis ulang. **Angka model utama (S1-S4 da
 - V9: FB dan FAC2 terhadap Sun dkk. (2024) sebagai informasi (hanya dua titik per volume, tidak dipakai untuk menilai).
 - Bagian "Tambahan v3.4" di `docs/literatur.md`: hasil pencarian literatur untuk data konsentrasi ruangan (tidak ada yang terukur), plus bukti pendukung tidak langsung (Yang 2021; Arnold 2017; Taylor 2004; Chamway dkk.). Sumber yang hanya abstrak atau ringkasan ditandai.
 - Tes baru untuk V10, metrik, dan label status.
+- README: tabel Colab dengan isi tiap notebook, skema skenario (`docs/skenario.png`, dibuat oleh `docs/make_skenario.py`), dan daftar pustaka lengkap di bagian 7 (DOI dicek ke Crossref; tanda † untuk sumber yang hanya dibaca lewat abstrak atau ringkasan). Daftar yang sama ada di bagian 12 notebook 01.
+- `validation/fds/`: perangkat benchmark FDS (gas pasif SF₆ dengan laju lepas dan ventilasi dari model): pembuat input, pengecek sintaks statis terhadap tabel parameter FDS 6.9.1, skrip pembanding (FB, NMSE, FAC2), dan README. 
+- V11: perbandingan model ruangan dengan FDS 6.11.1 (gas pasif SF₆, ruangan dan laju lepas yang sama, dua posisi exhaust: dekat lantai dan di langit-langit). Keluaran FDS disimpan di `validation/data/fds/` (FDS tidak bisa dijalankan di Colab), dibaca oleh `validation/cases/fds_benchmark.py`, dan masuk ke `run_all.py`, matriks validasi, laporan, dan notebook 02 (bagian 13).
+  Model **tidak diubah**. Temuan sebagai batasan: puncak zona bawah cocok (5 % dan 1 %), tetapi laju pembersihan tidak (FB −0,71 dan +1,12; NMSE 0,65 dan 2,06; kriteria tidak diubah), dan faktor efektivitas ventilasi yang cocok dengan FDS berbeda sekitar 20 kali (≈ 2,9 dan ≈ 0,14).
+  Posisi exhaust adalah dua kasus ekstrem, bukan data ruangan tertentu; satu run dan satu grid per kasus; bukan validasi terhadap pengukuran. Status di matriks: "Tidak cocok untuk laju pembersihan ruangan ...; antar-model, bukan validasi".
 
 ### Diubah
 - Seluruh teks (README, kedua notebook, laporan validasi, komentar `config.py`, `docs/`) ditulis ulang dengan bahasa yang lebih wajar. Istilah teknis yang lazim tetap dalam bahasa Inggris. Label status tidak lagi huruf kapital semua, kecuali GAGAL dan LULUS.
 - Keputusan U_arc: baseline tetap 500 V sebagai skenario konservatif; rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
+- Tahun Sun dkk. disamakan menjadi 2024 (volume LNEE 1102; terbit daring 2023).
 - Komentar `k_wall_hf_s` dan rentang k₁ di `config.py` diperbaiki (rentang literatur 1,0-2,6e-19; serapan HF ke permukaan tercatat di uji pemadaman api, tetapi lajunya tidak ada).
 
 ## [3.3.2] - 2026-12-19
@@ -73,7 +79,7 @@ Penambahan data validasi. **Model konsekuensi tidak berubah** (hasil skenario da
 - Pembacaan kp tersirat dari rumus ruang tertutup pada uji 1-2 berselisih 9-13 % dari kp makalah; kurva makalah dengan kp 0,9 pada uji 1 berhenti di sekitar 0,34 MPa, sedangkan rumus sederhana memberi 0,38 MPa.
   Jadi rumus (κ−1)·kp·E/V hanya aproksimasi model makalah, bukan reproduksinya.
 
-## [3.1.0] - 2026-12-16
+## [3.1.0] - 2026-12-18
 
 Perubahan struktur repositori. **Hasil model utama identik dengan v3.0** (diuji oleh `tests/test_regression_v1.py`).
 

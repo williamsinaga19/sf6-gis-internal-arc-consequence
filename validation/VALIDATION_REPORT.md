@@ -2,14 +2,14 @@
 
 * Versi paket: `3.4.0` | seed Monte Carlo: 42 | N Monte Carlo: 1000
 * Python 3.13.18, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5
-* Dibuat (UTC): 2026-12-18 18:37
+* Dibuat (UTC): 2026-12-19 09:55
 * Data acuan ada di `validation/data/` (tiap baris menyebut sumber dan halaman). Kriteria ada di `validation/criteria.json`.
 
 > **Baca ini dulu.** Satu-satunya makalah pengukuran GIS yang dipakai di sini (Gorenc dkk., 2018) memuat energi busur, kenaikan tekanan,
 > waktu buka *bursting disc*, dan massa erosi elektroda. Tidak ada pengukuran HF, SO₂, SOF₂ atau konsentrasi di ruangan.
 > Dari literatur lain ditambahkan rentang tegangan busur (switchgear MV), rentang yield SOF₂, konstanta hidrolisis, verifikasi numerik model ruangan,
 > dan satu cek terhadap data tracer (Sun dkk., 2024). Semua masukan simulasi memakai nilai tipikal dari literatur, bukan data GIS 150 kV Kota Pekanbaru.
-> Hasilnya: **0 dari 11 submodel berstatus tervalidasi**. Laporan ini mencatat apa yang bisa dan tidak bisa diperiksa,
+> Hasilnya: **0 dari 12 submodel berstatus tervalidasi**. Laporan ini mencatat apa yang bisa dan tidak bisa diperiksa,
 > termasuk yang tidak lolos. Kalibrasi parameter ke data yang sama tidak dihitung sebagai validasi.
 
 ## 1. Matriks validasi
@@ -26,9 +26,10 @@
 | Model ruangan vs solusi analitik | pencampuran sempurna (FESHM 4240 App. A) | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | galat massa <= 1e-4; galat peluruhan <= 1e-3 | Verifikasi numerik OK (bukan validasi) |
 | Model ruangan vs Sun dkk. 2024 | sensor lantai uji kipas/pemulihan SF6 (1 uji, dibaca kasar dari gambar) | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | rasio dalam faktor 3 pada t = 30 dan 40 menit | Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi |
 | Konstanta hidrolisis k1, k2 | Sauers (lewat Chu 1986); Van Brunt dan Sauers 1986 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dalam rentang literatur; k2 dasar dalam rentang terukur; selisih peluruhan <= 1e-3 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas) |
+| Model ruangan vs FDS (gas pasif SF6) | FDS 6.11.1, dua posisi exhaust hipotetis (bukan pengukuran) | puncak zona bawah model/FDS 1.05 dan 1.01; FB -0.71 dan +1.12; NMSE 0.65 dan 2.06; eps setara 2.90 dan 0.14 | |FB| <= 0.25 dan NMSE <= 0.25 (room_data_acceptance) | Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model, bukan validasi |
 | Konsentrasi HF/SO2/SOF2 di ruangan | tidak ada data terukur | - | r >= 0,9; kemiringan 0,75-1,25; NMSE <= 0,25; |FB| <= 0,25 (ASTM D5157), bila ada data | Belum divalidasi |
 
-Catatan tentang kriteria: Kriteria penerimaan ditulis di berkas ini sebelum skrip validasi dijalankan. Pengecualian yang perlu diketahui: (1) rasio energi model/uji sudah terlihat pada eksplorasi awal, sebelum berkas ini dibuat. (2) Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode; curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai yang masing-masing berada dalam 15 % dari rata-ratanya bisa berselisih sampai 30 %). (3) Kriteria u_arc_*, yield_*, baker_*, room_* dan sun_* (v3.3.0) ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q 30 menit, sekitar 1000 ppm pada menit ke-40) dan rentang yield Chu sudah dibaca lebih dulu; faktor 3 dan 10 adalah pilihan penulis, bukan hasil perhitungan statistik. (4) Kriteria hydrolysis_* (v3.4.0) ditulis sebelum kode V10 dijalankan, tetapi nilai k1 dan k2 di model sudah diketahui saat itu. room_data_acceptance mengikuti ASTM D5157 seperti dikutip Arnold dkk. (2017) dan belum dipakai pada data apa pun. Perubahan kriteria harus lewat commit tersendiri.
+Catatan tentang kriteria: Kriteria penerimaan ditulis di berkas ini sebelum skrip validasi dijalankan. Pengecualian yang perlu diketahui: (1) rasio energi model/uji sudah terlihat pada eksplorasi awal, sebelum berkas ini dibuat. (2) Kriteria kurva Fig. 7 (curve_*) ditambahkan setelah kurva didigitalisasi dan puncaknya dibaca kasar, tetapi sebelum kp per jendela dihitung dengan kode; curve_kp_spread_max diturunkan dari kp_consistency_rel_tol (dua nilai yang masing-masing berada dalam 15 % dari rata-ratanya bisa berselisih sampai 30 %). (3) Kriteria u_arc_*, yield_*, baker_*, room_* dan sun_* (v3.3.0) ditulis sebelum kode V6-V9 dijalankan, tetapi angka dasar Sun dkk. (konstanta waktu V/Q 30 menit, sekitar 1000 ppm pada menit ke-40) dan rentang yield Chu sudah dibaca lebih dulu; faktor 3 dan 10 adalah pilihan penulis, bukan hasil perhitungan statistik. (4) Kriteria hydrolysis_* (v3.4.0) ditulis sebelum kode V10 dijalankan, tetapi nilai k1 dan k2 di model sudah diketahui saat itu. room_data_acceptance mengikuti ASTM D5157 seperti dikutip Arnold dkk. (2017) dan belum dipakai pada data apa pun. (5) V11 (v3.4.0, perbandingan dengan FDS) memakai nmse_max dan abs_fb_max dari room_data_acceptance tanpa perubahan, tetapi hasil FDS sudah dilihat sebelum kode V11 ditulis; dua posisi exhaust di FDS (dekat lantai, di langit-langit) adalah pilihan penulis dan bukan data ruangan. Perubahan kriteria harus lewat commit tersendiri.
 
 ## 2. Energi busur dan tegangan busur (V1)
 
@@ -161,7 +162,7 @@ Sebagai pembanding, rentang yang diturunkan dari U efektif Gorenc (GIS 145 kV), 
 Kolom kiri adalah Monte Carlo utama. Selisih antar kolom menunjukkan seberapa jauh pilihan U_arc menggeser probabilitas pelampauan.
 Rentang MV berasal dari uji switchgear MV, bukan dari pengukuran gangguan GIS 150 kV. Keputusan untuk model ini: baseline tetap 500 V sebagai skenario konservatif,
 dan rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
-## 7. Bukti dari literatur (V6 sampai V10)
+## 7. Bukti dari literatur dan perbandingan dengan CFD (V6 sampai V11)
 
 Masukan memakai nilai tipikal dari literatur, bukan data lokasi. Kriteria ada di `validation/criteria.json` dan ditulis sebelum kasusnya dijalankan.
 
@@ -269,9 +270,55 @@ Karena itu S3, S4 dan ekor atas Monte Carlo sebaiknya dibaca sebagai "kalau hidr
 Pembagian awal SF₄ dan SOF₂ (alpha_sf4 = 0,5, rentang 0,2-0,8 di Monte Carlo) juga asumsi, dan langsung menentukan besar HF.
 Konstanta k1 diukur pada 350 K dan k2 pada 298 K; ketergantungan suhu tidak dikoreksi.
 
+### V11 Model ruangan dibandingkan dengan FDS (gas pasif SF₆)
+
+Perbandingan antar-model, bukan validasi. FDS 6.11.1 (CFD) menghitung SF₆ sebagai gas pasif di ruangan yang sama (volume 2860.32 m³, 50 x 45 x 20 sel)
+dengan laju lepas SF₆ dari ODE tangki yang sama dan ventilasi seimbang yang sama (0,79 m³/s lalu 4,77 m³/s setelah 120 s). Kimia SF₄, SOF₂, HF dan SO₂ tidak dihitung di FDS,
+jadi yang diperiksa hanya pencampuran dan ventilasi. Hanya posisi exhaust yang berbeda: dekat lantai (`low`) dan di langit-langit (`high`).
+Dua posisi itu dipilih sebagai dua kasus ekstrem, bukan data ruangan tertentu. Keluaran FDS ada di `validation/data/fds/`; input dan skripnya di `validation/fds/`.
+Model dibandingkan pada zona bawah (f_strat = 0,25, sama dengan lima lapisan terbawah FDS dari dua puluh). Tiap run FDS hanya satu kali, tanpa uji kepekaan grid.
+
+| Kasus | Puncak zona bawah FDS (ppm) | Puncak zona bawah model (ppm) | Zona bawah di 600 s, FDS (ppm) | Zona bawah di 600 s, model (ppm) | Zona bawah di 3600 s, FDS (ppm) | Zona bawah di 3600 s, model (ppm) | Waktu < 1000 ppm, FDS (s) | Waktu < 1000 ppm, model (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| low: exhaust dekat lantai | 10921.00 | 11497.50 | 1280.90 | 5045.80 | 0.10 | 34.00 | 675.10 | 1575.20 |
+| high: exhaust di langit-langit | 11372.10 | 11497.50 | 9198.20 | 5045.80 | 6013.20 | 34.00 | - | 1575.20 |
+
+Metrik (pada titik waktu ketika FDS di atas 1 % puncaknya; FB positif berarti model lebih rendah dari FDS, negatif berarti lebih tinggi):
+
+| Kasus | FB | NMSE | FAC2 | r | Jumlah titik | Lolos FB dan NMSE |
+| --- | --- | --- | --- | --- | --- | --- |
+| low: exhaust dekat lantai | -0.71 | 0.65 | 0.24 | 0.95 | 254 | tidak |
+| high: exhaust di langit-langit | 1.12 | 2.06 | 0.18 | 0.89 | 720 | tidak |
+
+Kriteria: |FB| <= 0.25 dan NMSE <= 0.25 (`room_data_acceptance`, tidak diubah). Kedua kasus tidak lolos.
+
+Status: **Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model, bukan validasi**.
+
+Yang terlihat:
+
+* **Puncak zona bawah cocok** (rasio model/FDS 1.05 dan 1.01). Itu wajar: puncak ditentukan oleh massa yang dilepas dan tinggi zona, belum oleh ventilasi.
+* **Laju pembersihan tidak cocok, dan arahnya berlawanan.** Dengan exhaust dekat lantai FDS membersihkan zona bawah jauh lebih cepat daripada model (di bawah 1000 ppm pada 675 s di FDS dan 1575 s di model).
+  Dengan exhaust di langit-langit, zona bawah di FDS hampir tidak terbersihkan (6013 ppm di 3600 s, model 34 ppm).
+* Model memakai satu ACH untuk seluruh ruangan, sehingga hanya sebagian aliran exhaust yang efektif menguras zona bawah. Itu tidak bergantung pada letak exhaust, sedangkan pada FDS sangat bergantung.
+  Bila ACH dikalikan faktor efektivitas ε dan dicari ε yang meminimalkan NMSE zona bawah, hasilnya ε ≈ 2.9 untuk exhaust dekat lantai dan ε ≈ 0.14 untuk exhaust di langit-langit (selisih sekitar 21 kali):
+
+| Kasus | eps terbaik (NMSE) | eps rentang (NMSE <= 2x terbaik) | NMSE di eps terbaik |
+| --- | --- | --- | --- |
+| low: exhaust dekat lantai | 2.90 | 2.50-3.50 | 0.03 |
+| high: exhaust di langit-langit | 0.14 | 0.10-0.16 | 0.008 |
+
+  ε di sini adalah **kalibrasi ke FDS pada dua konfigurasi hipotetis**, hanya untuk menunjukkan besarnya ketergantungan pada letak exhaust. Nilainya tidak dipakai di model.
+  Model dasar, skenario S1-S4 dan Monte Carlo tidak diubah.
+* **Titik 1,6 m (tinggi orang).** Titik ini di atas zona bawah (1,3 m), deret FDS-nya berisik, dan rasio dosisnya (34 untuk `low` dan 0.82 untuk `high`)
+  sangat bergantung pada konfigurasi. Angka itu tidak dipakai sebagai kesimpulan.
+
+Batasan: konsentrasi di ruangan hanya dibandingkan dengan FDS pada dua konfigurasi hipotetis, belum dengan pengukuran. FDS sendiri belum divalidasi untuk ruangan ini, hanya satu grid, satu run per kasus.
+Kesimpulan yang bisa ditarik: laju pembersihan konsentrasi ruangan di model peka terhadap letak exhaust dan tidak dapat diandalkan sebagai angka tunggal.
+
 ## 8. Yang belum bisa divalidasi
 
 Konsentrasi HF, SO₂, dan SOF₂ di ruangan adalah keluaran utama model ini, dan belum ada data terukur untuk membandingkannya.
+Perbandingan dengan FDS (V11) memeriksa pencampuran dan ventilasi pada dua konfigurasi exhaust hipotetis. Itu bukan pengukuran dan tidak menyentuh kimia. Hasilnya menunjukkan bahwa laju pembersihan ruangan bergantung pada letak exhaust (selisih ε sekitar 20 kali), dan ini tidak bisa diperiksa tanpa data ruangan nyata.
 Pencarian literatur (Desember 2026) tidak menemukan deret waktu konsentrasi HF, SO₂, atau SOF₂ di ruangan setelah internal arc pada peralatan SF₆.
 Yang ada adalah bukti pendukung yang tidak sama dengan validasi:
 
