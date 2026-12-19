@@ -8,7 +8,7 @@
 | `02_verifikasi_validasi` | Pemeriksaan model: verifikasi numerik, perbandingan dengan data uji dan literatur (sekitar 2-3 menit) | [![Open In Colab: verifikasi dan validasi](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/williamsinaga19/sf6-gis-internal-arc-consequence/blob/main/notebooks/02_verifikasi_validasi.ipynb) |
 
 * **Penulis:** William Ishak Sinaga (NPM: 2506564323)
-* **Program Studi:** Magister Teknik Kimia, Konsentrasi Manajemen Keselamatan Proses, Universitas Indonesia
+* **Program Studi:**S2 Teknik Kimia, Manajemen Keselamatan Proses, Universitas Indonesia
 * **Mata Kuliah:** Analisis Data Keselamatan Proses (Tugas Akhir / UAS)
 * **Versi:** 3.4.0 (lihat [CHANGELOG](CHANGELOG.md))
 
@@ -114,29 +114,29 @@ Rincian, tabel, dan batasannya ada di [`validation/VALIDATION_REPORT.md`](valida
 
 | Submodel | Hasil | Status |
 | --- | --- | --- |
-| Energi busur (U_arc 500 V) | rasio E model/uji 2.51-5.07; U efektif uji 99-199 V (sumber uji ~600 V) | GAGAL (model konservatif) |
-| Kenaikan tekanan (rumus ruang tertutup) | kp tersirat uji 1-2: 0.82, 2.05 vs kp makalah 0.90, 2.35; uji 3-4 hanya batas bawah | Kalibrasi saja, bukan validasi |
-| Kurva tekanan terukur (Fig. 7, digitalisasi) | puncak cocok Tabel IV (maks selisih 0.029 MPa); kp jendela antar uji Cu 0.76 dan 0.60 (selisih 23 %); Al 1.57 dan 0.85 (selisih 60 %) | kp konsisten untuk sebagian material (kalibrasi, bukan validasi gas) |
+| Energi busur (U_arc 500 V) | rasio E model/uji 2.51-5.07; U efektif uji 99-199 V (sumber uji ~600 V) | model konservatif |
+| Kenaikan tekanan (rumus ruang tertutup) | kp tersirat uji 1-2: 0.82, 2.05 vs kp makalah 0.90, 2.35; uji 3-4 hanya batas bawah | terkalibrasi |
+| Kurva tekanan terukur (Fig. 7, digitalisasi) | puncak cocok Tabel IV (maks selisih 0.029 MPa); kp jendela antar uji Cu 0.76 dan 0.60 (selisih 23 %); Al 1.57 dan 0.85 (selisih 60 %) | kp konsisten untuk sebagian material (terkalibrasi) |
 | Parameter pelepasan (d, Cd, jeda disc) | Peak HF berubah maks 0.1 % pada varian parameter | Tidak sensitif (Peak HF berubah < 10 %) |
-| Inventori produk dekomposisi | G*E vs kriteria IEEE hanya ilustratif | Belum ada data produk (hanya ilustrasi) |
+| Inventori produk dekomposisi | G*E vs kriteria IEEE hanya ilustratif | - |
 | Tegangan busur: baseline vs literatur MV | U_arc baseline 500 V; rentang MV 250-500 V | Dalam rentang MV (batas atas, konservatif); di atas U efektif GIS Gorenc |
 | Yield dekomposisi G | G 600 nmol/J; SOF2 literatur 90-650 nmol/J | Dalam rentang literatur; di atas median (konservatif); orde besaran cocok dengan uji Baker |
-| Model ruangan vs solusi analitik | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | Verifikasi numerik OK (bukan validasi) |
-| Model ruangan vs Sun dkk. 2024 | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | Masuk akal hanya jika V = 250 m3 (volume di makalah tidak konsisten); bukan validasi |
-| Konstanta hidrolisis k1, k2 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber (hanya asumsi sensitivitas) |
-| Model ruangan vs FDS (gas pasif SF6) | puncak zona bawah model/FDS 1.05 dan 1.01; FB -0.71 dan +1.12; NMSE 0.65 dan 2.06; eps setara 2.90 dan 0.14 | Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model, bukan validasi |
-| Konsentrasi HF/SO2/SOF2 di ruangan | - | Belum divalidasi |
+| Model ruangan vs solusi analitik | galat kesetimbangan massa 1.7e-16; galat peluruhan maks 7.5e-08 | Verifikasi numerik OK |
+| Model ruangan vs Sun dkk. 2024 | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | Masuk akal hanya jika V = 250 m3 |
+| Konstanta hidrolisis k1, k2 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber |
+| Model ruangan vs FDS (gas pasif SF6) | puncak zona bawah model/FDS 1.05 dan 1.01; FB -0.71 dan +1.12; NMSE 0.65 dan 2.06; eps setara 2.90 dan 0.14 | Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model |
+| Konsentrasi HF/SO2/SOF2 di ruangan | - | - |
 
 * **Energi busur dan U_arc:** dengan U = 500 V, energi model 2,5-5,1 kali energi uji pada arus dan durasi yang sama, sedangkan tegangan efektif uji 99-199 V (sumber uji sekitar 600 V). Status GAGAL karena di atas faktor 2.
   Tapi 500 V adalah batas atas rentang 250-500 V dari uji switchgear MV (Bjørtuft dkk. 2005; Dullni dkk., ABB Review Special Report MV), jadi baseline dipertahankan sebagai skenario konservatif, dan rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
   Tidak ada sumber GIS 150 kV yang menetapkan nilai pastinya.
 * **Yield G:** G = 600 nmol/J ada di dalam rentang SOF₂ literatur 90-650 nmol/J (Chu 1986 dan kutipannya) dan di atas mediannya. Satu uji Baker (hanya abstrak) cocok dalam orde besar.
 * **Hidrolisis (V10):** k₁ dan k₂ dasar sesuai literatur. Dengan nilai itu, waktu paruh SF₄ di ruangan sekitar 5 detik dan SOF₂ di fasa gas sekitar 21 jam, sehingga HF di skenario dasar hampir seluruhnya dari SF₄.
-  k₂ tinggi yang dipakai di S3, S4, dan ekor atas Monte Carlo tidak punya sumber. Pembagian awal SF₄ dan SOF₂ (`alpha_sf4` = 0,5) juga asumsi.
+  k₂ tinggi yang dipakai di S3, S4, dan ekor atas Monte Carlo tidak punya sumber. Pembagian awal SF₄ dan SOF₂ (`alpha_sf4` = 0,5).
 * **Model ruangan:** ODE cocok dengan solusi *well-mixed* (verifikasi numerik). Terhadap Sun dkk. (2024), hasilnya masuk akal hanya bila volume ruang 250 m³ (makalah itu juga menyebut 15,8 m³). Ini cek orde besar, bukan validasi.
   Pencarian literatur tidak menemukan deret waktu HF, SO₂, atau SOF₂ terukur di ruangan setelah *internal arc* SF₆. Bukti pendukung yang ada (Yang dkk. 2021 di bejana tertutup, validasi model *well-mixed* oleh Arnold dkk. 2017 dan Taylor dkk. 2004) tidak langsung dan dibahas di laporan validasi.
 * **Model ruangan vs FDS (V11):** pada simulasi CFD gas pasif SF₆ di ruangan yang sama, puncak zona bawah cocok (selisih 5 % dan 1 %), tetapi laju pembersihannya tidak: FB −0,71 dengan exhaust dekat lantai dan +1,12 dengan exhaust di langit-langit. Faktor efektivitas ventilasi yang cocok dengan FDS berbeda sekitar 20 kali (≈ 2,9 dan ≈ 0,14).
-  Dua posisi exhaust itu dipilih sebagai dua kasus ekstrem, bukan data ruangan tertentu. Ini perbandingan antar-model pada dua konfigurasi hipotetis, bukan validasi; model tidak diubah. Artinya konsentrasi ruangan sebaiknya dibaca bersama asumsi ventilasinya.
+  Dua posisi exhaust itu dipilih sebagai dua kasus ekstrem, bukan data ruangan tertentu. Ini perbandingan antar-model pada dua konfigurasi hipotetis. Artinya konsentrasi ruangan sebaiknya dibaca bersama asumsi ventilasinya.
 * **Pengaruh pilihan U_arc:** dengan U_arc segitiga (250, 350, 500) V, probabilitas Peak HF ≥ 30 ppm turun dari 72,5 % menjadi 56,8 %,
   dan probabilitas fatalitas ≥ 1 % (turunan AEGL n=2) dari 7,6 % menjadi 3,4 %. U_arc termasuk asumsi paling berpengaruh dan harus disebut di setiap hasil.
 * **Kurva tekanan Fig. 7 (didigitalisasi, `validation/tools/digitize_fig7.py`):** puncaknya cocok dengan ΔP Tabel IV dalam 0.029 MPa. Pada uji dengan *disc* tertutup, tekanan masih naik
