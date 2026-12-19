@@ -21,8 +21,6 @@ untuk memperkirakan konsekuensi *internal arc* dan *burn-through* pada GIS SF₆
 ![Skema skenario yang dimodelkan](docs/skenario.png)
 
 *Skema skenario: internal arc di kompartemen GIS, gas lepas lewat bursting disc ke zona bawah ruangan tertutup, dan HF serta SO₂ dihitung terhadap waktu di zona bawah.
-Gambar dibuat oleh `docs/make_skenario.py` dari nilai di `config.py`. Tidak berskala, dan semua nilainya input tipikal dari literatur, bukan data lokasi tertentu.
-Tinggi zona bawah (25 % volume) adalah asumsi, dan posisi atau tinggi pelepasan di kompartemen tidak dimodelkan: semua gas dianggap masuk ke zona bawah, tempat orang berada.*
 
 > **Status model.** Persamaannya sudah diverifikasi (solusi analitik, neraca elemen, uji batas; 9 cek bawaan dan 71 tes `pytest` di `tests/`), dan konstanta *probit* cocok dengan sumbernya.
 > Konsentrasi gas di ruangan belum divalidasi terhadap pengukuran, karena data *internal arc* dengan pengukuran gas tidak ditemukan di literatur. Perbandingan sebagian dengan uji Gorenc dkk. (2018)
