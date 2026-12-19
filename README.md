@@ -124,7 +124,6 @@ Rincian, tabel, dan batasannya ada di [`validation/VALIDATION_REPORT.md`](valida
 | Model ruangan vs Sun dkk. 2024 | rasio model/teramati V=250 m3: 2.0-2.1; V=15,8 m3: 5.6e-09-7.3e-07 | Masuk akal hanya jika V = 250 m3 |
 | Konstanta hidrolisis k1, k2 | k1 2.0e-19 (t1/2 4.6 s); k2 1.2e-23 (t1/2 21 jam); k2 tinggi 4.0e-20 tanpa sumber; selisih peluruhan numerik maks 1.6e-07 | k1 dan k2 dasar sesuai literatur; k2 tinggi tanpa sumber |
 | Model ruangan vs FDS (gas pasif SF6) | puncak zona bawah model/FDS 1.05 dan 1.01; FB -0.71 dan +1.12; NMSE 0.65 dan 2.06; eps setara 2.90 dan 0.14 | Tidak cocok untuk laju pembersihan ruangan pada low dan high (FB -0.71 dan +1.12); puncak zona bawah cocok; antar-model |
-| Konsentrasi HF/SO2/SOF2 di ruangan | - | - |
 
 * **Energi busur dan U_arc:** dengan U = 500 V, energi model 2,5-5,1 kali energi uji pada arus dan durasi yang sama, sedangkan tegangan efektif uji 99-199 V (sumber uji sekitar 600 V). Status GAGAL karena di atas faktor 2.
   Tapi 500 V adalah batas atas rentang 250-500 V dari uji switchgear MV (Bjørtuft dkk. 2005; Dullni dkk., ABB Review Special Report MV), jadi baseline dipertahankan sebagai skenario konservatif, dan rentang 250-500 V dilaporkan sebagai analisis sensitivitas.
